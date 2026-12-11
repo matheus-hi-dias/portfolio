@@ -8,9 +8,11 @@ interface Props {
 const { groups } = Astro.props;
 ---
 
-<section id="stack" class="border-b border-border py-16 sm:py-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div>
+<section id="stack" class="relative">
+  <div data-divider aria-hidden="true" class="h-px w-full bg-border"></div>
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <div data-reveal>
       <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         Stack Técnica por Domínio
       </h2>
@@ -20,17 +22,27 @@ const { groups } = Astro.props;
       </p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div class="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
       {
         groups.map((group) => (
-          <section class="rounded-lg border border-border bg-surface p-6">
+          <section data-reveal class="border-t border-border pt-6">
+            <div class="mb-3 h-0.5 w-7 bg-crimson" aria-hidden="true" />
             <h3 class="font-display text-lg font-bold tracking-tight text-ink">{group.title}</h3>
             <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{group.description}</p>
 
-            <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Tecnologias de ${group.title}`}>
-              {group.items.map((item) => (
-                <li class="rounded border border-border bg-obsidian px-2.5 py-1 font-mono text-xs text-ink">
-                  {item}
+            <ul
+              class="mt-5 grid grid-cols-1 gap-y-1.5 sm:grid-cols-2 sm:gap-x-6"
+              aria-label={`Tecnologias de ${group.title}`}
+            >
+              {group.items.map((item, index) => (
+                <li
+                  class:list={[
+                    'flex items-center gap-2 font-mono text-xs',
+                    index < 3 ? 'font-medium text-ink' : 'text-ink-muted',
+                  ]}
+                >
+                  <span class="text-crimson/70" aria-hidden="true">/</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>

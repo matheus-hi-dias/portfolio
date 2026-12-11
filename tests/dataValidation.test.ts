@@ -53,8 +53,9 @@ function createValidDataset(): PortfolioDataset {
     profile: {
       name: 'Matheus Henrique',
       shortName: 'MH',
+      role: 'Desenvolvedor Full Stack',
       title: 'Matheus Henrique — Desenvolvedor Full Stack',
-      headline: 'Matheus Henrique — Desenvolvedor Full Stack',
+      headline: 'Matheus Henrique',
       availabilityBadge: 'Disponível para oportunidades CLT / PJ / Freelance',
       subtitle: 'Especialista em aplicações web e mobile escaláveis.',
       email: 'matheushidias.dev@gmail.com',
@@ -178,6 +179,7 @@ describe('validatePortfolioData', () => {
               src: 'projects/missing-slash.png',
               alt: '   ',
               caption: '',
+              label: '   ',
             },
           ],
         },
@@ -188,6 +190,7 @@ describe('validatePortfolioData', () => {
     expect(errors.some((e) => e.includes('image src'))).toBe(true);
     expect(errors.some((e) => e.includes('image alt'))).toBe(true);
     expect(errors.some((e) => e.includes('image caption'))).toBe(true);
+    expect(errors.some((e) => e.includes('image label'))).toBe(true);
   });
 });
 
@@ -205,6 +208,8 @@ describe('portfolio dataset integrity', () => {
   it('matches the expected brand, project order, images, and link rules', () => {
     expect(profile.name).toBe('Matheus Dias');
     expect(profile.shortName).toBe('MD');
+    expect(profile.role).toBe('Desenvolvedor Full Stack');
+    expect(existsSync(resolve(process.cwd(), 'public', 'og-image.png'))).toBe(true);
     expect(projects.map((project) => project.id)).toEqual([
       'clinical-support-saas',
       'master-sheet',
@@ -243,6 +248,7 @@ describe('portfolio dataset integrity', () => {
     expect(scanClean?.repoUrl).toBeUndefined();
     expect(scanClean?.demoUrl).toBeUndefined();
     expect(scanClean?.images).toHaveLength(2);
+    expect(scanClean?.images?.[0]?.src).toBe('/projects/scan-clean-guest.png');
 
     for (const project of projects) {
       for (const image of project.images ?? []) {

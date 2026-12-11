@@ -3,6 +3,7 @@ import { projects } from '../src/data/projects';
 import {
   OPEN_ARCHITECTURE_EVENT,
   consumePendingArchitectureOpen,
+  consumePendingArchitectureRequest,
   findProjectById,
   queueArchitectureOpen,
   type PendingArchitectureStore,
@@ -21,6 +22,23 @@ describe('architectureEvents', () => {
 
     expect(consumePendingArchitectureOpen(store)).toBe('scan-clean');
     expect(consumePendingArchitectureOpen(store)).toBeUndefined();
+  });
+
+  it('queues and consumes initialTab alongside projectId and resets when omitted', () => {
+    const store: PendingArchitectureStore = {};
+
+    queueArchitectureOpen(store, 'app-smiles', 'diagram');
+    expect(consumePendingArchitectureRequest(store)).toEqual({
+      projectId: 'app-smiles',
+      initialTab: 'diagram',
+    });
+    expect(consumePendingArchitectureRequest(store)).toBeUndefined();
+
+    queueArchitectureOpen(store, 'app-smiles', 'decisions');
+    queueArchitectureOpen(store, 'multiclinica');
+    expect(consumePendingArchitectureRequest(store)).toEqual({
+      projectId: 'multiclinica',
+    });
   });
 
   it('finds projects by id and returns undefined when missing', () => {

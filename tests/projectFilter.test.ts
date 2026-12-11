@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   PROJECT_FILTER_OPTIONS,
+  countProjectsByFilter,
   isProjectHighlighted,
   parseProjectFilter,
 } from '../src/utils/projectFilter';
+import { projects } from '../src/data/projects';
 
 describe('PROJECT_FILTER_OPTIONS', () => {
   it('exposes the 4 expected filter options starting with all', () => {
@@ -42,5 +44,16 @@ describe('isProjectHighlighted', () => {
     expect(isProjectHighlighted(['backend', 'frontend'], 'backend')).toBe(true);
     expect(isProjectHighlighted(['backend', 'frontend'], 'frontend')).toBe(true);
     expect(isProjectHighlighted(['backend', 'frontend'], 'mobile')).toBe(false);
+  });
+});
+
+describe('countProjectsByFilter', () => {
+  it('counts all and domain-matching projects accurately', () => {
+    expect(countProjectsByFilter(projects, 'all')).toBe(5);
+    expect(countProjectsByFilter(projects, 'backend')).toBe(3);
+    expect(countProjectsByFilter(projects, 'frontend')).toBe(4);
+    expect(countProjectsByFilter(projects, 'mobile')).toBe(2);
+    expect(countProjectsByFilter([], 'all')).toBe(0);
+    expect(countProjectsByFilter([], 'mobile')).toBe(0);
   });
 });

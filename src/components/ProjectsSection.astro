@@ -1,6 +1,6 @@
 ---
 import type { ProjectItem } from '../data/types';
-import { PROJECT_FILTER_OPTIONS } from '../utils/projectFilter';
+import { PROJECT_FILTER_OPTIONS, countProjectsByFilter } from '../utils/projectFilter';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
@@ -10,9 +10,10 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<section id="projetos" class="border-b border-border py-16 sm:py-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+<section id="projetos" class="relative">
+  <div data-divider aria-hidden="true" class="h-px w-full bg-border"></div>
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <div data-reveal class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Projetos & Cases em Destaque
@@ -31,6 +32,7 @@ const { projects } = Astro.props;
         {
           PROJECT_FILTER_OPTIONS.map((option) => {
             const isDefault = option.value === 'all';
+            const count = countProjectsByFilter(projects, option.value);
             return (
               <button
                 type="button"
@@ -44,6 +46,7 @@ const { projects } = Astro.props;
                 ]}
               >
                 {option.label}
+                <span class="ml-1 opacity-70">({count})</span>
               </button>
             );
           })
@@ -54,31 +57,243 @@ const { projects } = Astro.props;
     <div
       data-bento-grid
       data-active-domain="all"
-      class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
+      class="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
     >
       {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+
+    <div
+      data-carousel-controls
+      class="mt-5 flex items-center justify-between gap-4 lg:hidden"
+    >
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Projeto anterior"
+        disabled
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-border bg-surface text-ink transition-colors hover:border-crimson-soft disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div data-carousel-dots class="flex items-center gap-1.5" role="group" aria-label="Navegar entre projetos">
+          {
+            projects.map((project, index) => (
+              <button
+                type="button"
+                data-carousel-dot={index}
+                aria-label={`Ir para ${project.title}`}
+                aria-current={index === 0 ? 'true' : 'false'}
+                class:list={[
+                  'h-2 cursor-pointer rounded-full transition-all',
+                  index === 0 ? 'w-5 bg-crimson' : 'w-2 bg-border hover:bg-ink-subtle',
+                ]}
+              />
+            ))
+          }
+        </div>
+        <span data-carousel-counter aria-live="polite" class="font-mono text-xs text-ink-subtle">
+          1 / {projects.length}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Próximo projeto"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-border bg-surface text-ink transition-colors hover:border-crimson-soft disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
     </div>
   </div>
 </section>
 
 <script>
   import { projects } from '../data/projects';
+  import type { ArchitectureModalTab, ProjectDomain } from '../data/types';
   import {
     OPEN_ARCHITECTURE_EVENT,
     findProjectById,
     queueArchitectureOpen,
     type OpenArchitectureEventDetail,
   } from '../utils/architectureEvents';
-  import { parseProjectFilter } from '../utils/projectFilter';
+  import { isProjectHighlighted, parseProjectFilter } from '../utils/projectFilter';
 
   const grid = document.querySelector<HTMLElement>('[data-bento-grid]');
+  const allCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
   const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-button]');
+  const carouselControls = document.querySelector<HTMLElement>('[data-carousel-controls]');
+  const prevButton = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const nextButton = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
+  const dotsContainer = document.querySelector<HTMLElement>('[data-carousel-dots]');
+  const counterEl = document.querySelector<HTMLElement>('[data-carousel-counter]');
+
+  function parseOpenTab(raw: string | undefined): ArchitectureModalTab | undefined {
+    if (raw === 'overview' || raw === 'diagram' || raw === 'decisions') {
+      return raw;
+    }
+    return undefined;
+  }
+
+  function parseCardDomains(card: HTMLElement): ProjectDomain[] {
+    const raw = card.dataset.domains ?? '';
+    return raw
+      .split(',')
+      .map((item) => item.trim())
+      .filter(
+        (item): item is ProjectDomain =>
+          item === 'backend' || item === 'frontend' || item === 'mobile',
+      );
+  }
+
+  function getVisibleCards(): HTMLElement[] {
+    const activeDomain = parseProjectFilter(grid?.dataset.activeDomain);
+    if (activeDomain === 'all') {
+      return allCards;
+    }
+    return allCards.filter((card) => isProjectHighlighted(parseCardDomains(card), activeDomain));
+  }
+
+  let currentCarouselIndex = 0;
+
+  function scrollToVisibleCard(index: number) {
+    if (!grid) {
+      return;
+    }
+    const visibleCards = getVisibleCards();
+    const targetCard = visibleCards[index];
+    if (!targetCard) {
+      return;
+    }
+    const paddingLeft = Number.parseFloat(window.getComputedStyle(grid).paddingLeft) || 0;
+    const gridRect = grid.getBoundingClientRect();
+    const cardRect = targetCard.getBoundingClientRect();
+    const targetLeft = Math.max(0, grid.scrollLeft + (cardRect.left - gridRect.left) - paddingLeft);
+    grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }
+
+  function syncCarouselState() {
+    if (!grid || !carouselControls) {
+      return;
+    }
+    const visibleCards = getVisibleCards();
+    const total = visibleCards.length;
+    carouselControls.classList.toggle('hidden', total <= 1);
+
+    if (total === 0) {
+      return;
+    }
+
+    const paddingLeft = Number.parseFloat(window.getComputedStyle(grid).paddingLeft) || 0;
+    const gridRect = grid.getBoundingClientRect();
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    visibleCards.forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - gridRect.left - paddingLeft);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    currentCarouselIndex = closestIndex;
+
+    if (counterEl) {
+      counterEl.textContent = `${currentCarouselIndex + 1} / ${total}`;
+    }
+
+    if (prevButton) {
+      prevButton.disabled = currentCarouselIndex <= 0;
+    }
+    if (nextButton) {
+      nextButton.disabled = currentCarouselIndex >= total - 1;
+    }
+
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      visibleCards.forEach((card, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        const title = card.querySelector('h3')?.textContent?.trim() ?? `Projeto ${index + 1}`;
+        dot.setAttribute('aria-label', `Ir para ${title}`);
+        dot.setAttribute('aria-current', index === currentCarouselIndex ? 'true' : 'false');
+        dot.className =
+          index === currentCarouselIndex
+            ? 'h-2 w-5 cursor-pointer rounded-full bg-crimson transition-all'
+            : 'h-2 w-2 cursor-pointer rounded-full bg-border transition-all hover:bg-ink-subtle';
+        dot.addEventListener('click', () => {
+          scrollToVisibleCard(index);
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+  }
+
+  let scrollRafId = 0;
+  grid?.addEventListener(
+    'scroll',
+    () => {
+      if (scrollRafId !== 0) {
+        return;
+      }
+      scrollRafId = window.requestAnimationFrame(() => {
+        scrollRafId = 0;
+        syncCarouselState();
+      });
+    },
+    { passive: true },
+  );
+
+  prevButton?.addEventListener('click', () => {
+    scrollToVisibleCard(Math.max(0, currentCarouselIndex - 1));
+  });
+
+  nextButton?.addEventListener('click', () => {
+    const visibleCards = getVisibleCards();
+    scrollToVisibleCard(Math.min(visibleCards.length - 1, currentCarouselIndex + 1));
+  });
+
+  window.addEventListener('resize', () => {
+    syncCarouselState();
+  });
+
+  syncCarouselState();
 
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const selected = parseProjectFilter(button.dataset.filterButton);
       if (grid) {
         grid.dataset.activeDomain = selected;
+        if (window.innerWidth < 1024) {
+          grid.scrollTo({ left: 0, behavior: 'smooth' });
+        }
       }
 
       filterButtons.forEach((otherButton) => {
@@ -91,6 +306,8 @@ const { projects } = Astro.props;
         otherButton.classList.toggle('bg-surface', !isActive);
         otherButton.classList.toggle('text-ink-muted', !isActive);
       });
+
+      syncCarouselState();
     });
   });
 
@@ -107,9 +324,10 @@ const { projects } = Astro.props;
         return;
       }
 
-      queueArchitectureOpen(window, matched.id);
+      const initialTab = parseOpenTab(button.dataset.openTab);
+      queueArchitectureOpen(window, matched.id, initialTab);
       const event = new CustomEvent<OpenArchitectureEventDetail>(OPEN_ARCHITECTURE_EVENT, {
-        detail: { projectId: matched.id },
+        detail: initialTab ? { projectId: matched.id, initialTab } : { projectId: matched.id },
       });
       window.dispatchEvent(event);
     });

@@ -1,4 +1,4 @@
-import type { ProjectDomain, ProjectFilter } from '../data/types';
+import type { ProjectDomain, ProjectFilter, ProjectItem } from '../data/types';
 
 export interface ProjectFilterOption {
   readonly value: ProjectFilter;
@@ -30,4 +30,14 @@ export function isProjectHighlighted(
     return true;
   }
   return domains.includes(activeFilter);
+}
+
+export function countProjectsByFilter(
+  projects: readonly Pick<ProjectItem, 'domains'>[],
+  filter: ProjectFilter,
+): number {
+  if (filter === 'all') {
+    return projects.length;
+  }
+  return projects.filter((project) => isProjectHighlighted(project.domains, filter)).length;
 }

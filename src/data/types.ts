@@ -11,6 +11,8 @@ export type ProjectFilter = 'all' | ProjectDomain;
 
 export type ProjectGridSpan = 'featured-primary' | 'featured-secondary' | 'compact';
 
+export type ArchitectureModalTab = 'overview' | 'diagram' | 'decisions';
+
 export interface DiagramNode {
   readonly id: string;
   readonly label: string;
@@ -48,6 +50,7 @@ export interface ProjectImage {
   readonly src: string;
   readonly alt: string;
   readonly caption: string;
+  readonly label?: string;
   readonly orientation?: 'landscape' | 'portrait';
 }
 
@@ -109,6 +112,7 @@ export interface BlueprintMetric {
 export interface ProfileData {
   readonly name: string;
   readonly shortName: string;
+  readonly role: string;
   readonly title: string;
   readonly headline: string;
   readonly availabilityBadge: string;

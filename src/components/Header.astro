@@ -8,41 +8,164 @@ interface Props {
 const { profile } = Astro.props;
 
 const navLinks = [
-  { href: '#projetos', label: 'Projetos' },
-  { href: '#experiencia', label: 'Experiência' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#contato', label: 'Contato' },
+  { id: 'projetos', href: '#projetos', label: 'Projetos' },
+  { id: 'experiencia', href: '#experiencia', label: 'Experiência' },
+  { id: 'stack', href: '#stack', label: 'Stack' },
+  { id: 'contato', href: '#contato', label: 'Contato' },
 ] as const;
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-obsidian/90 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
     <a
       href="#topo"
-      class="inline-flex items-center gap-2.5 text-ink transition-colors hover:text-crimson-soft"
+      aria-label={profile.name}
+      class="inline-flex shrink-0 items-center text-ink transition-colors hover:text-crimson-soft"
     >
       <span
-        class="inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-surface font-display text-xs font-bold tracking-tight text-ink"
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-border bg-surface font-display text-xs font-bold tracking-tight text-ink"
         aria-hidden="true"
       >
         {profile.shortName}
       </span>
-      <span class="font-display text-sm font-semibold tracking-tight sm:text-base">
+      <span
+        data-header-name
+        class="ml-0 max-w-0 -translate-x-1.5 overflow-hidden whitespace-nowrap font-display text-sm font-semibold tracking-tight opacity-0 transition-all duration-300 ease-out sm:text-base"
+      >
         {profile.name}
       </span>
     </a>
 
-    <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
+    <div class="flex min-w-0 items-center gap-4 sm:gap-6">
+      <nav
+        aria-label="Navegação principal"
+        class="no-scrollbar flex items-center gap-x-3.5 overflow-x-auto sm:gap-x-6"
+      >
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              data-nav-link={link.id}
+              class="whitespace-nowrap py-1 text-xs font-medium text-ink-muted transition-colors hover:text-ink sm:text-sm"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href={profile.cvPath}
+        download={profile.cvDownloadName}
+        class="hidden shrink-0 items-center gap-1.5 rounded border border-border bg-surface px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-crimson-soft hover:text-ink md:inline-flex"
+      >
+        <span>CV (PDF)</span>
+      </a>
+    </div>
   </div>
 </header>
+
+<script>
+  const headerName = document.querySelector<HTMLElement>('[data-header-name]');
+  const heroName = document.querySelector<HTMLElement>('[data-hero-name]');
+  const heroSection = document.querySelector<HTMLElement>('#topo');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const observedSections = navLinks
+    .map((link) => {
+      const id = link.dataset.navLink;
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((section): section is HTMLElement => section !== null);
+
+  function setHeaderNameVisible(visible: boolean) {
+    if (!headerName) {
+      return;
+    }
+    headerName.classList.toggle('ml-2.5', visible);
+    headerName.classList.toggle('max-w-[160px]', visible);
+    headerName.classList.toggle('translate-x-0', visible);
+    headerName.classList.toggle('opacity-100', visible);
+    headerName.classList.toggle('ml-0', !visible);
+    headerName.classList.toggle('max-w-0', !visible);
+    headerName.classList.toggle('-translate-x-1.5', !visible);
+    headerName.classList.toggle('opacity-0', !visible);
+  }
+
+  function setActiveSection(activeId: string | null) {
+    for (const link of navLinks) {
+      if (activeId && link.dataset.navLink === activeId) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  const nameTarget = heroName ?? heroSection;
+  if (nameTarget && typeof IntersectionObserver !== 'undefined') {
+    const heroNameObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setHeaderNameVisible(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0, rootMargin: '-60px 0px 0px 0px' },
+    );
+    heroNameObserver.observe(nameTarget);
+  }
+
+  if (heroSection && typeof IntersectionObserver !== 'undefined') {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && window.scrollY < 160) {
+            setActiveSection(null);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: '-64px 0px 0px 0px' },
+    );
+    heroObserver.observe(heroSection);
+  }
+
+  if (observedSections.length > 0 && typeof IntersectionObserver !== 'undefined') {
+    const visibleSectionIds = new Set<string>();
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleSectionIds.add(id);
+          } else {
+            visibleSectionIds.delete(id);
+          }
+        }
+
+        const firstVisible = observedSections.find((section) => visibleSectionIds.has(section.id));
+        if (firstVisible) {
+          setActiveSection(firstVisible.id);
+        } else if (window.scrollY < 160) {
+          setActiveSection(null);
+        }
+      },
+      { threshold: 0, rootMargin: '-25% 0px -55% 0px' },
+    );
+
+    for (const section of observedSections) {
+      sectionObserver.observe(section);
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          setActiveSection('contato');
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

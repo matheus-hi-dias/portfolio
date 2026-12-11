@@ -8,9 +8,11 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-<section id="experiencia" class="border-b border-border py-16 sm:py-20">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div>
+<section id="experiencia" class="relative">
+  <div data-divider aria-hidden="true" class="h-px w-full bg-border"></div>
+
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <div data-reveal>
       <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
         Experiência & Formação
       </h2>
@@ -20,38 +22,50 @@ const { entries } = Astro.props;
       </p>
     </div>
 
-    <ol class="relative mt-10 space-y-6 border-l border-border pl-6 sm:pl-8">
+    <ol class="mt-10 divide-y divide-border border-t border-border">
       {
         entries.map((entry) => (
-          <li class="relative">
-            <span
-              class:list={[
-                'absolute -left-[31px] top-6 h-3 w-3 rounded-full border sm:-left-[39px]',
-                entry.current
-                  ? 'border-crimson bg-crimson shadow-[0_0_0_4px_rgba(225,29,72,0.18)]'
-                  : 'border-border bg-surface-elevated',
-              ]}
-              aria-hidden="true"
-            />
-
-            <div class="rounded-lg border border-border bg-surface p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs text-crimson-soft">{entry.period}</span>
-                <span class="rounded border border-border bg-obsidian px-2.5 py-0.5 font-mono text-[11px] text-ink-subtle">
-                  {entry.kind === 'education' ? 'Formação Acadêmica' : 'Experiência'}
+          <li
+            data-reveal
+            class="grid grid-cols-1 gap-4 py-8 first:pt-8 last:pb-0 md:grid-cols-12 md:gap-8"
+          >
+            <div class="md:col-span-4 lg:col-span-3">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class:list={[
+                    'h-2 w-2 shrink-0 rounded-full',
+                    entry.current
+                      ? 'bg-crimson shadow-[0_0_0_4px_rgba(225,29,72,0.18)]'
+                      : 'bg-ink-subtle/60',
+                  ]}
+                  aria-hidden="true"
+                />
+                <span
+                  class:list={[
+                    'font-mono text-xs',
+                    entry.current ? 'font-medium text-crimson-soft' : 'text-ink-subtle',
+                  ]}
+                >
+                  {entry.period}
                 </span>
               </div>
 
-              <h3 class="mt-2.5 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+              <p class="mt-2 text-sm font-medium text-ink">{entry.organization}</p>
+              <p class="mt-1 font-mono text-[11px] text-ink-subtle">
+                {entry.kind === 'education' ? 'Formação Acadêmica' : 'Experiência'}
+              </p>
+            </div>
+
+            <div class="md:col-span-8 lg:col-span-9">
+              <h3 class="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                 {entry.role}
               </h3>
-              <p class="mt-0.5 text-sm font-medium text-ink-muted">{entry.organization}</p>
 
-              <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink-muted">
+              <p class="mt-2 max-w-[66ch] text-sm leading-relaxed text-ink-muted">
                 {entry.summary}
               </p>
 
-              <ul class="mt-4 space-y-2 border-t border-border pt-4">
+              <ul class="mt-4 space-y-2">
                 {entry.highlights.map((item) => (
                   <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted">
                     <span

@@ -22,6 +22,10 @@ export function isValidEmail(email: string): boolean {
 export function validatePortfolioData(dataset: PortfolioDataset): readonly string[] {
   const errors: string[] = [];
 
+  if (dataset.profile.role.trim().length === 0) {
+    errors.push('Profile role must not be empty');
+  }
+
   if (!isValidEmail(dataset.profile.email)) {
     errors.push(`Invalid profile email: "${dataset.profile.email}"`);
   }
@@ -84,6 +88,9 @@ export function validatePortfolioData(dataset: PortfolioDataset): readonly strin
       }
       if (image.caption.trim().length === 0) {
         errors.push(`Project "${project.id}" has empty image caption for "${image.src}"`);
+      }
+      if (image.label !== undefined && image.label.trim().length === 0) {
+        errors.push(`Project "${project.id}" has empty image label for "${image.src}"`);
       }
     }
 

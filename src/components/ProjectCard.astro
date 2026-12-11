@@ -15,18 +15,19 @@ const spanClass =
       ? 'lg:col-span-5'
       : 'lg:col-span-4';
 
-const maxVisibleStack = project.gridSpan === 'compact' ? 5 : 7;
+const maxVisibleStack = project.gridSpan === 'compact' ? 4 : 5;
 const visibleStack = project.stack.slice(0, maxVisibleStack);
 const remainingStackCount = project.stack.length - visibleStack.length;
 const coverImage = project.images?.[0];
 const totalImages = project.images?.length ?? 0;
+const isPortraitCover = coverImage?.orientation === 'portrait';
 ---
 
 <article
   data-project-card
   data-domains={project.domains.join(',')}
   class:list={[
-    'flex flex-col justify-between rounded-lg border border-border bg-surface p-6',
+    'flex w-[85vw] max-w-[400px] shrink-0 snap-start flex-col justify-between rounded-lg border border-border bg-surface p-6 lg:w-auto lg:max-w-none lg:shrink',
     spanClass,
   ]}
 >
@@ -50,11 +51,17 @@ const totalImages = project.images?.length ?? 0;
       {project.summary}
     </p>
 
-    <ul class="mt-4 flex flex-wrap gap-2" aria-label={`Destaques de ${project.title}`}>
+    <ul
+      class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5"
+      aria-label={`Destaques de ${project.title}`}
+    >
       {
-        project.highlights.map((highlight) => (
-          <li class="rounded border border-border bg-obsidian/80 px-2.5 py-1 font-mono text-xs text-ink">
-            {highlight}
+        project.highlights.map((highlight, index) => (
+          <li class="inline-flex items-center gap-2.5 font-mono text-xs text-ink">
+            {index > 0 ? (
+              <span class="h-1 w-1 rounded-full bg-crimson/70" aria-hidden="true" />
+            ) : null}
+            <span>{highlight}</span>
           </li>
         ))
       }
@@ -62,32 +69,91 @@ const totalImages = project.images?.length ?? 0;
 
     {
       coverImage ? (
-        <div class="mt-5 overflow-hidden rounded border border-border bg-obsidian">
+        <button
+          type="button"
+          data-open-architecture={project.id}
+          data-open-tab="overview"
+          aria-label={`Abrir telas e arquitetura de ${project.title}`}
+          class="group mt-5 block w-full cursor-pointer overflow-hidden rounded border border-border bg-obsidian text-left transition-colors hover:border-crimson-soft focus-visible:border-crimson-soft"
+        >
           <div class="flex items-center justify-between border-b border-border px-3 py-1.5">
             <span class="font-mono text-[11px] text-ink-subtle">Prévia da interface</span>
-            {totalImages > 1 ? (
-              <span class="font-mono text-[11px] text-crimson-soft">{totalImages} telas</span>
-            ) : null}
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:text-crimson-soft">
+              <span>{totalImages > 1 ? `${totalImages} telas` : 'Ampliar'}</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </span>
           </div>
-          <div class="aspect-[16/10] w-full overflow-hidden bg-obsidian">
-            <img
-              src={coverImage.src}
-              alt={coverImage.alt}
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover object-top"
-            />
-          </div>
-        </div>
+          {isPortraitCover ? (
+            <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,rgba(10,12,16,1)_78%)] p-3">
+              <img
+                src={coverImage.src}
+                alt={coverImage.alt}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-auto max-w-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <div class="aspect-[16/10] w-full overflow-hidden bg-obsidian">
+              <img
+                src={coverImage.src}
+                alt={coverImage.alt}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          )}
+        </button>
       ) : project.showCardDiagram ? (
-        <div class="mt-5 overflow-hidden rounded border border-border bg-obsidian">
-          <div class="border-b border-border px-3 py-1.5">
+        <button
+          type="button"
+          data-open-architecture={project.id}
+          data-open-tab="diagram"
+          aria-label={`Expandir diagrama de arquitetura de ${project.title}`}
+          class="group mt-5 block w-full cursor-pointer overflow-hidden rounded border border-border bg-obsidian text-left transition-colors hover:border-crimson-soft focus-visible:border-crimson-soft"
+        >
+          <div class="flex items-center justify-between border-b border-border px-3 py-1.5">
             <span class="font-mono text-[11px] text-ink-subtle">Fluxo arquitetural</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:text-crimson-soft">
+              <span>Expandir diagrama</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </span>
           </div>
-          <div class="flex aspect-[16/10] w-full items-center justify-center bg-obsidian p-2.5">
+          <div class="flex aspect-[16/10] w-full items-center justify-center bg-obsidian p-2.5 transition-transform duration-300 group-hover:scale-[1.015]">
             <ProjectDiagram spec={project.diagram} variant="compact" />
           </div>
-        </div>
+        </button>
       ) : null
     }
   </div>
@@ -114,7 +180,8 @@ const totalImages = project.images?.length ?? 0;
       <button
         type="button"
         data-open-architecture={project.id}
-        class="inline-flex cursor-pointer items-center gap-2 rounded border border-crimson/60 bg-crimson/10 px-3.5 py-2 font-mono text-xs font-medium text-crimson-soft transition-colors hover:border-crimson hover:bg-crimson hover:text-white"
+        data-open-tab="overview"
+        class="inline-flex cursor-pointer items-center gap-2 rounded border border-crimson/60 bg-crimson/10 px-3.5 py-2 font-mono text-xs font-medium text-crimson-soft transition-all hover:border-crimson hover:bg-crimson hover:text-white active:scale-[0.98]"
       >
         <svg
           width="14"
