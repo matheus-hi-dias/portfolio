@@ -51,7 +51,7 @@ const modalProjects: readonly ResolvedProjectItem[] = await Promise.all(
 );
 ---
 
-<Layout title={profile.title} description={profile.subtitle}>
+<Layout title={profile.title} description={profile.subtitle} siteName={profile.name}>
   <Header profile={profile} />
   <main id="conteudo">
     <HeroSection profile={profile} />
