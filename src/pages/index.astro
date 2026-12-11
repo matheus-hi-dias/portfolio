@@ -1,9 +1,26 @@
 ---
+import ContactSection from '../components/ContactSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import Header from '../components/Header.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import StackSection from '../components/StackSection.astro';
+import { ArchitectureModal } from '../components/islands/ArchitectureModal';
+import { experience } from '../data/experience';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { stackGroups } from '../data/stack';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Matheus Henrique — Desenvolvedor Full Stack">
-  <main class="min-h-screen bg-obsidian text-ink flex items-center justify-center">
-    <p class="font-mono text-sm text-ink-muted">Portfolio v1 initializing...</p>
+<Layout title={profile.title} description={profile.subtitle}>
+  <Header profile={profile} />
+  <main id="conteudo">
+    <HeroSection profile={profile} />
+    <ProjectsSection projects={projects} />
+    <ExperienceSection entries={experience} />
+    <StackSection groups={stackGroups} />
+    <ContactSection profile={profile} />
   </main>
+  <ArchitectureModal projects={projects} client:idle />
 </Layout>

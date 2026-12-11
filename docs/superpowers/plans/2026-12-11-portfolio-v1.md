@@ -30,10 +30,10 @@
 
 ## Tasks
 - [x] **Step 0:** Save design spec and implementation plan, commit initial files, and publish `portfolio-matheus` to GitHub.
-- [ ] **Task 1:** Configure Astro 7 fonts, Tailwind CSS v4 tokens, `vitest.config.ts`, `favicon.svg`, and remove template boilerplate.
-- [ ] **Task 2:** Implement strict TypeScript types (`src/data/types.ts`), `src/utils/dataValidation.ts` (TDD), and all typed data modules (`profile.ts`, `projects.ts`, `experience.ts`, `stack.ts`).
-- [ ] **Task 3:** Implement pure client utilities (`projectFilter.ts`, `architectureEvents.ts`, `clipboard.ts`) with TDD unit tests.
-- [ ] **Task 4:** Build `Layout.astro`, `Header.astro`, `HeroBlueprint.astro`, and `HeroSection.astro`.
-- [ ] **Task 5:** Build `ProjectDiagram.tsx`, `ProjectCard.astro`, and `ProjectsSection.astro` (Bento Grid + Spotlight Filter).
-- [ ] **Task 6:** Build React 19 islands `ArchitectureModal.tsx` (`client:idle`) and `CopyEmailButton.tsx` (`client:visible`).
-- [ ] **Task 7:** Build `ExperienceSection.astro`, `StackSection.astro`, `ContactSection.astro`, assemble `index.astro`, run `pnpm test`, `pnpm typecheck`, `pnpm build`, code audit, Playwright visual/functional verification, and push to GitHub.
+- [x] **Task 1:** Configure Astro 7 fonts, Tailwind CSS v4 tokens, `vitest.config.ts`, `favicon.svg`, and remove template boilerplate.
+- [x] **Task 2:** Implement strict TypeScript types (`src/data/types.ts`), `src/utils/dataValidation.ts` (TDD), and all typed data modules (`profile.ts`, `projects.ts`, `experience.ts`, `stack.ts`).
+- [x] **Task 3:** Implement pure client utilities (`projectFilter.ts`, `architectureEvents.ts`, `clipboard.ts`) with TDD unit tests.
+- [x] **Task 4:** Build `Layout.astro`, `Header.astro`, `HeroBlueprint.astro`, and `HeroSection.astro`.
+- [x] **Task 5:** Build `ProjectDiagram.tsx`, `ProjectCard.astro`, and `ProjectsSection.astro` (Bento Grid + Spotlight Filter).
+- [x] **Task 6:** Build React 19 islands `ArchitectureModal.tsx` (`client:idle`) and `CopyEmailButton.tsx` (`client:visible`).
+- [x] **Task 7:** Build `ExperienceSection.astro`, `StackSection.astro`, `ContactSection.astro`, assemble `index.astro`, run `pnpm test`, `pnpm typecheck`, `pnpm build`, code audit, Playwright visual/functional verification, and push to GitHub.
