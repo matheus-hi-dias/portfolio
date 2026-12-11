@@ -25,14 +25,14 @@ export const projects: readonly ProjectItem[] = [
     ],
     images: [
       {
-        src: '/projects/clinical-support-saas-dashboard.png',
+        assetKey: 'clinical-support-saas-dashboard',
         alt: 'Visão geral do painel clínico com resumo de consultas, pacientes e atalhos operacionais',
         caption: 'Painel clínico em React 19 com resumo diário de atendimentos, acompanhamentos e i18n.',
         label: 'Painel Clínico',
         orientation: 'landscape',
       },
       {
-        src: '/projects/clinical-support-saas-ai-chat.png',
+        assetKey: 'clinical-support-saas-ai-chat',
         alt: 'Tela do assistente virtual clínico integrado à API do Google Gemini com contexto de paciente',
         caption: 'Assistente virtual integrado ao Google Gemini API com seletor de contexto clínico.',
         label: 'Assistente IA',
@@ -155,14 +155,14 @@ export const projects: readonly ProjectItem[] = [
     repoUrl: 'https://github.com/matheus-hi-dias/master-sheet',
     images: [
       {
-        src: '/projects/master-sheet-model-builder.png',
+        assetKey: 'master-sheet-model-builder',
         alt: 'Construtor de templates de fichas de RPG do Master-Sheet com pré-visualização em tempo real',
         caption: 'Builder de templates multi-sistema com abas dinâmicas e Live Preview em tempo real.',
         label: 'Model Builder',
         orientation: 'landscape',
       },
       {
-        src: '/projects/master-sheet-sheets.png',
+        assetKey: 'master-sheet-sheets',
         alt: 'Tela de listagem e busca de fichas de personagens do Master-Sheet',
         caption: 'Listagem de fichas com filtros por nome, tags e operadores lógicos.',
         label: 'Listagem de Fichas',
@@ -278,14 +278,14 @@ export const projects: readonly ProjectItem[] = [
     ],
     images: [
       {
-        src: '/projects/scan-clean-guest.png',
+        assetKey: 'scan-clean-guest',
         alt: 'Tela mobile do hóspede no Scan Clean confirmando peças, lavagem rápida e resumo do pedido',
         caption: 'Fluxo mobile do hóspede via QR Code: personalização de peças, urgência e resumo.',
         label: 'Fluxo do Hóspede',
         orientation: 'portrait',
       },
       {
-        src: '/projects/scan-clean-admin.png',
+        assetKey: 'scan-clean-admin',
         alt: 'Painel administrativo do Scan Clean com métricas financeiras em gráfico e transações de pedidos',
         caption: 'Painel administrativo com faturamento diário, volume por dia da semana e transações.',
         label: 'Painel Admin',

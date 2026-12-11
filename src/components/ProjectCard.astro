@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { PROJECT_IMAGE_ASSETS } from '../assets/projectImages';
 import type { ProjectItem } from '../data/types';
 import { ProjectDiagram } from './diagrams/ProjectDiagram';
 
@@ -19,6 +21,7 @@ const maxVisibleStack = project.gridSpan === 'compact' ? 4 : 5;
 const visibleStack = project.stack.slice(0, maxVisibleStack);
 const remainingStackCount = project.stack.length - visibleStack.length;
 const coverImage = project.images?.[0];
+const coverAsset = coverImage ? PROJECT_IMAGE_ASSETS[coverImage.assetKey] : undefined;
 const totalImages = project.images?.length ?? 0;
 const isPortraitCover = coverImage?.orientation === 'portrait';
 ---
@@ -68,7 +71,7 @@ const isPortraitCover = coverImage?.orientation === 'portrait';
     </ul>
 
     {
-      coverImage ? (
+      coverImage && coverAsset ? (
         <button
           type="button"
           data-open-architecture={project.id}
@@ -100,8 +103,12 @@ const isPortraitCover = coverImage?.orientation === 'portrait';
           </div>
           {isPortraitCover ? (
             <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,rgba(10,12,16,1)_78%)] p-3">
-              <img
-                src={coverImage.src}
+              <Image
+                src={coverAsset}
+                widths={[260, 380, coverAsset.width]}
+                sizes="(max-width: 1023px) 240px, 260px"
+                format="webp"
+                quality={82}
                 alt={coverImage.alt}
                 loading="lazy"
                 decoding="async"
@@ -110,8 +117,12 @@ const isPortraitCover = coverImage?.orientation === 'portrait';
             </div>
           ) : (
             <div class="aspect-[16/10] w-full overflow-hidden bg-obsidian">
-              <img
-                src={coverImage.src}
+              <Image
+                src={coverAsset}
+                widths={[480, 720, 1200]}
+                sizes="(max-width: 1023px) 85vw, (max-width: 1280px) 48vw, 560px"
+                format="webp"
+                quality={82}
                 alt={coverImage.alt}
                 loading="lazy"
                 decoding="async"

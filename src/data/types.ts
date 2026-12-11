@@ -46,12 +46,26 @@ export interface ArchitectureDecision {
   readonly rationale: string;
 }
 
+export type ProjectImageAssetKey =
+  | 'clinical-support-saas-dashboard'
+  | 'clinical-support-saas-ai-chat'
+  | 'master-sheet-model-builder'
+  | 'master-sheet-sheets'
+  | 'scan-clean-admin'
+  | 'scan-clean-guest';
+
 export interface ProjectImage {
-  readonly src: string;
+  readonly assetKey: ProjectImageAssetKey;
   readonly alt: string;
   readonly caption: string;
   readonly label?: string;
   readonly orientation?: 'landscape' | 'portrait';
+}
+
+export interface ResolvedProjectImage extends ProjectImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export interface ProjectOverview {
@@ -79,6 +93,10 @@ export interface ProjectItem {
   readonly decisions: readonly ArchitectureDecision[];
   readonly challenges: readonly string[];
 }
+
+export type ResolvedProjectItem = Omit<ProjectItem, 'images'> & {
+  readonly images?: readonly ResolvedProjectImage[];
+};
 
 export interface ExperienceEntry {
   readonly id: string;

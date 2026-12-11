@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { projects } from '../src/data/projects';
 import {
   OPEN_ARCHITECTURE_EVENT,
+  PROJECT_IDS,
   consumePendingArchitectureOpen,
   consumePendingArchitectureRequest,
   findProjectById,
+  parseProjectId,
   queueArchitectureOpen,
   type PendingArchitectureStore,
 } from '../src/utils/architectureEvents';
@@ -45,5 +47,16 @@ describe('architectureEvents', () => {
     expect(findProjectById(projects, 'clinical-support-saas')?.title).toBe('SaaS de Apoio Clínico');
     expect(findProjectById(projects, 'scan-clean')?.title).toBe('Scan Clean');
     expect(findProjectById(projects, 'nonexistent')).toBeUndefined();
+  });
+
+  it('validates project IDs without needing the full project dataset', () => {
+    for (const id of PROJECT_IDS) {
+      expect(parseProjectId(id)).toBe(id);
+      expect(parseProjectId(` ${id} `)).toBe(id);
+    }
+    expect(parseProjectId('unknown-project')).toBeUndefined();
+    expect(parseProjectId('')).toBeUndefined();
+    expect(parseProjectId(null)).toBeUndefined();
+    expect(parseProjectId(undefined)).toBeUndefined();
   });
 });

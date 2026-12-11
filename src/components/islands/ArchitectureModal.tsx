@@ -5,7 +5,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import type { ArchitectureModalTab, ProjectItem } from '../../data/types';
+import type { ArchitectureModalTab, ResolvedProjectItem } from '../../data/types';
 import {
   OPEN_ARCHITECTURE_EVENT,
   consumePendingArchitectureRequest,
@@ -20,11 +20,11 @@ const MODAL_TABS: readonly { readonly id: ArchitectureModalTab; readonly label: 
 ];
 
 export interface ArchitectureModalProps {
-  readonly projects: readonly ProjectItem[];
+  readonly projects: readonly ResolvedProjectItem[];
 }
 
 export function ArchitectureModal({ projects }: ArchitectureModalProps) {
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeProject, setActiveProject] = useState<ResolvedProjectItem | null>(null);
   const [activeTab, setActiveTab] = useState<ArchitectureModalTab>('overview');
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [isZoomOpen, setIsZoomOpen] = useState<boolean>(false);
@@ -57,7 +57,7 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
     [projects],
   );
 
-  const switchToAdjacentProject = useCallback((target: ProjectItem) => {
+  const switchToAdjacentProject = useCallback((target: ResolvedProjectItem) => {
     isZoomOpenRef.current = false;
     setIsZoomOpen(false);
     setActiveImageIndex(0);
@@ -131,8 +131,10 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
     };
   }, [isZoomOpen]);
 
+  const isModalOpen = activeProject !== null;
+
   useEffect(() => {
-    if (!activeProject) {
+    if (!isModalOpen) {
       return;
     }
 
@@ -154,7 +156,17 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
         return;
       }
 
-      if (event.key !== 'Tab' || !dialogRef.current || isZoomOpenRef.current) {
+      if (event.key !== 'Tab') {
+        return;
+      }
+
+      if (isZoomOpenRef.current) {
+        event.preventDefault();
+        zoomCloseButtonRef.current?.focus();
+        return;
+      }
+
+      if (!dialogRef.current) {
         return;
       }
 
@@ -187,7 +199,7 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
       document.body.style.overflow = previousOverflow;
       lastFocusedRef.current?.focus();
     };
-  }, [activeProject, closeModal, closeZoom]);
+  }, [isModalOpen, closeModal, closeZoom]);
 
   const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
@@ -405,6 +417,9 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
                       key={activeImage.src}
                       src={activeImage.src}
                       alt={activeImage.alt}
+                      width={activeImage.width}
+                      height={activeImage.height}
+                      decoding="async"
                       className="animate-panel-fade max-h-80 w-auto max-w-full rounded object-contain sm:max-h-[460px]"
                     />
                     <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded border border-border bg-obsidian/90 px-2.5 py-1 font-mono text-[11px] text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -648,6 +663,9 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
           <img
             src={activeImage.src}
             alt={activeImage.alt}
+            width={activeImage.width}
+            height={activeImage.height}
+            decoding="async"
             className="animate-modal-dialog max-h-[80vh] w-auto max-w-full rounded border border-border object-contain"
           />
           <p className="mt-3 max-w-3xl text-center text-xs leading-relaxed text-ink-muted">

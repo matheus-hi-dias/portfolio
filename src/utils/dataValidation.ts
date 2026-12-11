@@ -1,4 +1,15 @@
-import type { PortfolioDataset } from '../data/types';
+import type { PortfolioDataset, ProjectImageAssetKey } from '../data/types';
+
+export const PROJECT_IMAGE_ASSET_KEYS: readonly ProjectImageAssetKey[] = [
+  'clinical-support-saas-dashboard',
+  'clinical-support-saas-ai-chat',
+  'master-sheet-model-builder',
+  'master-sheet-sheets',
+  'scan-clean-admin',
+  'scan-clean-guest',
+];
+
+const VALID_IMAGE_ASSET_KEYS = new Set<string>(PROJECT_IMAGE_ASSET_KEYS);
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -80,17 +91,19 @@ export function validatePortfolioData(dataset: PortfolioDataset): readonly strin
     }
 
     for (const image of project.images ?? []) {
-      if (!image.src.startsWith('/')) {
-        errors.push(`Project "${project.id}" has invalid image src: "${image.src}"`);
+      if (!VALID_IMAGE_ASSET_KEYS.has(image.assetKey)) {
+        errors.push(
+          `Project "${project.id}" has invalid image assetKey: "${String(image.assetKey)}"`,
+        );
       }
       if (image.alt.trim().length === 0) {
-        errors.push(`Project "${project.id}" has empty image alt for "${image.src}"`);
+        errors.push(`Project "${project.id}" has empty image alt for "${image.assetKey}"`);
       }
       if (image.caption.trim().length === 0) {
-        errors.push(`Project "${project.id}" has empty image caption for "${image.src}"`);
+        errors.push(`Project "${project.id}" has empty image caption for "${image.assetKey}"`);
       }
       if (image.label !== undefined && image.label.trim().length === 0) {
-        errors.push(`Project "${project.id}" has empty image label for "${image.src}"`);
+        errors.push(`Project "${project.id}" has empty image label for "${image.assetKey}"`);
       }
     }
 

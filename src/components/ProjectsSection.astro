@@ -10,7 +10,7 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<section id="projetos" class="relative">
+<section id="projetos" class="relative scroll-mt-16">
   <div data-divider aria-hidden="true" class="h-px w-full bg-border"></div>
   <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
     <div data-reveal class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -135,11 +135,10 @@ const { projects } = Astro.props;
 </section>
 
 <script>
-  import { projects } from '../data/projects';
   import type { ArchitectureModalTab, ProjectDomain } from '../data/types';
   import {
     OPEN_ARCHITECTURE_EVENT,
-    findProjectById,
+    parseProjectId,
     queueArchitectureOpen,
     type OpenArchitectureEventDetail,
   } from '../utils/architectureEvents';
@@ -180,7 +179,8 @@ const { projects } = Astro.props;
     return allCards.filter((card) => isProjectHighlighted(parseCardDomains(card), activeDomain));
   }
 
-  let currentCarouselIndex = 0;
+  let currentCarouselIndex = -1;
+  let dotButtons: HTMLButtonElement[] = [];
 
   function scrollToVisibleCard(index: number) {
     if (!grid) {
@@ -198,7 +198,54 @@ const { projects } = Astro.props;
     grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }
 
-  function syncCarouselState() {
+  function renderCarouselDots(visibleCards: HTMLElement[]) {
+    if (!dotsContainer) {
+      return;
+    }
+    dotsContainer.innerHTML = '';
+    dotButtons = visibleCards.map((card, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      const title = card.querySelector('h3')?.textContent?.trim() ?? `Projeto ${index + 1}`;
+      dot.setAttribute('aria-label', `Ir para ${title}`);
+      dot.setAttribute('aria-current', 'false');
+      dot.className =
+        'h-2 w-2 cursor-pointer rounded-full bg-border transition-all hover:bg-ink-subtle';
+      dot.addEventListener('click', () => {
+        scrollToVisibleCard(index);
+      });
+      dotsContainer.appendChild(dot);
+      return dot;
+    });
+  }
+
+  function updateActiveCarouselIndex(visibleCards: HTMLElement[], nextIndex: number) {
+    const total = visibleCards.length;
+    currentCarouselIndex = nextIndex;
+
+    if (counterEl) {
+      counterEl.textContent = `${nextIndex + 1} / ${total}`;
+    }
+
+    if (prevButton) {
+      prevButton.disabled = nextIndex <= 0;
+    }
+    if (nextButton) {
+      nextButton.disabled = nextIndex >= total - 1;
+    }
+
+    dotButtons.forEach((dot, index) => {
+      const isActive = index === nextIndex;
+      dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      dot.classList.toggle('w-5', isActive);
+      dot.classList.toggle('bg-crimson', isActive);
+      dot.classList.toggle('w-2', !isActive);
+      dot.classList.toggle('bg-border', !isActive);
+      dot.classList.toggle('hover:bg-ink-subtle', !isActive);
+    });
+  }
+
+  function syncCarouselState(force = false) {
     if (!grid || !carouselControls) {
       return;
     }
@@ -207,6 +254,7 @@ const { projects } = Astro.props;
     carouselControls.classList.toggle('hidden', total <= 1);
 
     if (total === 0) {
+      currentCarouselIndex = -1;
       return;
     }
 
@@ -223,37 +271,11 @@ const { projects } = Astro.props;
       }
     });
 
-    currentCarouselIndex = closestIndex;
-
-    if (counterEl) {
-      counterEl.textContent = `${currentCarouselIndex + 1} / ${total}`;
+    if (!force && closestIndex === currentCarouselIndex) {
+      return;
     }
 
-    if (prevButton) {
-      prevButton.disabled = currentCarouselIndex <= 0;
-    }
-    if (nextButton) {
-      nextButton.disabled = currentCarouselIndex >= total - 1;
-    }
-
-    if (dotsContainer) {
-      dotsContainer.innerHTML = '';
-      visibleCards.forEach((card, index) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        const title = card.querySelector('h3')?.textContent?.trim() ?? `Projeto ${index + 1}`;
-        dot.setAttribute('aria-label', `Ir para ${title}`);
-        dot.setAttribute('aria-current', index === currentCarouselIndex ? 'true' : 'false');
-        dot.className =
-          index === currentCarouselIndex
-            ? 'h-2 w-5 cursor-pointer rounded-full bg-crimson transition-all'
-            : 'h-2 w-2 cursor-pointer rounded-full bg-border transition-all hover:bg-ink-subtle';
-        dot.addEventListener('click', () => {
-          scrollToVisibleCard(index);
-        });
-        dotsContainer.appendChild(dot);
-      });
-    }
+    updateActiveCarouselIndex(visibleCards, closestIndex);
   }
 
   let scrollRafId = 0;
@@ -281,10 +303,11 @@ const { projects } = Astro.props;
   });
 
   window.addEventListener('resize', () => {
-    syncCarouselState();
+    syncCarouselState(true);
   });
 
-  syncCarouselState();
+  renderCarouselDots(getVisibleCards());
+  syncCarouselState(true);
 
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -307,27 +330,23 @@ const { projects } = Astro.props;
         otherButton.classList.toggle('text-ink-muted', !isActive);
       });
 
-      syncCarouselState();
+      renderCarouselDots(getVisibleCards());
+      syncCarouselState(true);
     });
   });
 
   const architectureButtons = document.querySelectorAll<HTMLButtonElement>('[data-open-architecture]');
   architectureButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const rawId = button.dataset.openArchitecture;
-      if (!rawId) {
-        return;
-      }
-
-      const matched = findProjectById(projects, rawId);
-      if (!matched) {
+      const projectId = parseProjectId(button.dataset.openArchitecture);
+      if (!projectId) {
         return;
       }
 
       const initialTab = parseOpenTab(button.dataset.openTab);
-      queueArchitectureOpen(window, matched.id, initialTab);
+      queueArchitectureOpen(window, projectId, initialTab);
       const event = new CustomEvent<OpenArchitectureEventDetail>(OPEN_ARCHITECTURE_EVENT, {
-        detail: initialTab ? { projectId: matched.id, initialTab } : { projectId: matched.id },
+        detail: initialTab ? { projectId, initialTab } : { projectId },
       });
       window.dispatchEvent(event);
     });

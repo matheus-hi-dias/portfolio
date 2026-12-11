@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import { PROJECT_IMAGE_ASSETS } from '../assets/projectImages';
 import ContactSection from '../components/ContactSection.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
 import Header from '../components/Header.astro';
@@ -10,7 +12,43 @@ import { experience } from '../data/experience';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { stackGroups } from '../data/stack';
+import type { ResolvedProjectImage, ResolvedProjectItem } from '../data/types';
 import Layout from '../layouts/Layout.astro';
+
+const modalProjects: readonly ResolvedProjectItem[] = await Promise.all(
+  projects.map(async (project): Promise<ResolvedProjectItem> => {
+    if (!project.images) {
+      return { ...project, images: undefined };
+    }
+
+    const resolvedImages: ResolvedProjectImage[] = await Promise.all(
+      project.images.map(async (image): Promise<ResolvedProjectImage> => {
+        const asset = PROJECT_IMAGE_ASSETS[image.assetKey];
+        const targetWidth = Math.min(asset.width, image.orientation === 'portrait' ? 510 : 1200);
+        const targetHeight = Math.round((targetWidth / asset.width) * asset.height);
+        const optimized = await getImage({
+          src: asset,
+          width: targetWidth,
+          height: targetHeight,
+          format: 'webp',
+          quality: 84,
+        });
+
+        return {
+          ...image,
+          src: optimized.src,
+          width: targetWidth,
+          height: targetHeight,
+        };
+      }),
+    );
+
+    return {
+      ...project,
+      images: resolvedImages,
+    };
+  }),
+);
 ---
 
 <Layout title={profile.title} description={profile.subtitle}>
@@ -22,5 +60,5 @@ import Layout from '../layouts/Layout.astro';
     <StackSection groups={stackGroups} />
     <ContactSection profile={profile} />
   </main>
-  <ArchitectureModal projects={projects} client:idle />
+  <ArchitectureModal projects={modalProjects} client:idle />
 </Layout>

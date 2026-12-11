@@ -2,6 +2,22 @@ import type { ArchitectureModalTab, ProjectId, ProjectItem } from '../data/types
 
 export const OPEN_ARCHITECTURE_EVENT = 'portfolio:open-architecture';
 
+export const PROJECT_IDS: readonly ProjectId[] = [
+  'clinical-support-saas',
+  'app-smiles',
+  'multiclinica',
+  'master-sheet',
+  'scan-clean',
+];
+
+export function parseProjectId(raw: string | null | undefined): ProjectId | undefined {
+  if (!raw) {
+    return undefined;
+  }
+  const trimmed = raw.trim();
+  return PROJECT_IDS.find((id) => id === trimmed);
+}
+
 export interface OpenArchitectureEventDetail {
   readonly projectId: ProjectId;
   readonly initialTab?: ArchitectureModalTab;
@@ -55,9 +71,9 @@ export function consumePendingArchitectureOpen(
   return consumePendingArchitectureRequest(store)?.projectId;
 }
 
-export function findProjectById(
-  projects: readonly ProjectItem[],
+export function findProjectById<T extends Pick<ProjectItem, 'id'>>(
+  projects: readonly T[],
   id: string,
-): ProjectItem | undefined {
+): T | undefined {
   return projects.find((project) => project.id === id);
 }

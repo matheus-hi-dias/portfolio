@@ -5,7 +5,7 @@ import { experience } from '../src/data/experience';
 import { profile } from '../src/data/profile';
 import { projects } from '../src/data/projects';
 import { stackGroups } from '../src/data/stack';
-import type { PortfolioDataset, ProjectItem } from '../src/data/types';
+import type { PortfolioDataset, ProjectImageAssetKey, ProjectItem } from '../src/data/types';
 import {
   isValidEmail,
   isValidHttpsUrl,
@@ -176,7 +176,7 @@ describe('validatePortfolioData', () => {
           ...firstProject,
           images: [
             {
-              src: 'projects/missing-slash.png',
+              assetKey: 'missing-key' as ProjectImageAssetKey,
               alt: '   ',
               caption: '',
               label: '   ',
@@ -187,7 +187,7 @@ describe('validatePortfolioData', () => {
     };
 
     const errors = validatePortfolioData(brokenImages);
-    expect(errors.some((e) => e.includes('image src'))).toBe(true);
+    expect(errors.some((e) => e.includes('image assetKey'))).toBe(true);
     expect(errors.some((e) => e.includes('image alt'))).toBe(true);
     expect(errors.some((e) => e.includes('image caption'))).toBe(true);
     expect(errors.some((e) => e.includes('image label'))).toBe(true);
@@ -248,12 +248,18 @@ describe('portfolio dataset integrity', () => {
     expect(scanClean?.repoUrl).toBeUndefined();
     expect(scanClean?.demoUrl).toBeUndefined();
     expect(scanClean?.images).toHaveLength(2);
-    expect(scanClean?.images?.[0]?.src).toBe('/projects/scan-clean-guest.png');
+    expect(scanClean?.images?.[0]?.assetKey).toBe('scan-clean-guest');
 
     for (const project of projects) {
       for (const image of project.images ?? []) {
-        const publicFilePath = resolve(process.cwd(), 'public', image.src.slice(1));
-        expect(existsSync(publicFilePath), `Missing image asset: ${publicFilePath}`).toBe(true);
+        const assetFilePath = resolve(
+          process.cwd(),
+          'src',
+          'assets',
+          'projects',
+          `${image.assetKey}.png`,
+        );
+        expect(existsSync(assetFilePath), `Missing image asset: ${assetFilePath}`).toBe(true);
       }
     }
   });
