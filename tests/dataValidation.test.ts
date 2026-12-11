@@ -202,8 +202,16 @@ describe('portfolio dataset integrity', () => {
     expect(errors).toEqual([]);
   });
 
-  it('matches the expected sections, counts, images, and link rules', () => {
-    expect(projects).toHaveLength(5);
+  it('matches the expected brand, project order, images, and link rules', () => {
+    expect(profile.name).toBe('Matheus Dias');
+    expect(profile.shortName).toBe('MD');
+    expect(projects.map((project) => project.id)).toEqual([
+      'clinical-support-saas',
+      'master-sheet',
+      'scan-clean',
+      'app-smiles',
+      'multiclinica',
+    ]);
     expect(experience).toHaveLength(4);
     expect(stackGroups).toHaveLength(4);
 
@@ -219,8 +227,13 @@ describe('portfolio dataset integrity', () => {
     expect(clinicalSaas?.images).toHaveLength(2);
 
     expect(appSmiles?.images).toBeUndefined();
-    expect(multiclinica?.images).toBeUndefined();
+    expect(appSmiles?.showCardDiagram).toBe(true);
+    expect(appSmiles?.challenges.some((item) => item.includes('checkout'))).toBe(true);
 
+    expect(multiclinica?.images).toBeUndefined();
+    expect(multiclinica?.showCardDiagram).toBe(true);
+
+    expect(masterSheet?.gridSpan).toBe('featured-secondary');
     expect(masterSheet?.statusBadge).toBe('Em desenvolvimento');
     expect(masterSheet?.repoUrl).toBe('https://github.com/matheus-hi-dias/master-sheet');
     expect(masterSheet?.domains).toContain('mobile');

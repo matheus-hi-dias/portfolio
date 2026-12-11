@@ -80,11 +80,13 @@ const totalImages = project.images?.length ?? 0;
           </div>
         </div>
       ) : project.showCardDiagram ? (
-        <div class="mt-5 rounded border border-border bg-obsidian p-3">
-          <div class="mb-2 px-1">
+        <div class="mt-5 overflow-hidden rounded border border-border bg-obsidian">
+          <div class="border-b border-border px-3 py-1.5">
             <span class="font-mono text-[11px] text-ink-subtle">Fluxo arquitetural</span>
           </div>
-          <ProjectDiagram spec={project.diagram} variant="compact" />
+          <div class="flex aspect-[16/10] w-full items-center justify-center bg-obsidian p-2.5">
+            <ProjectDiagram spec={project.diagram} variant="compact" />
+          </div>
         </div>
       ) : null
     }

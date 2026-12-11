@@ -131,209 +131,12 @@ export const projects: readonly ProjectItem[] = [
     ],
   },
   {
-    id: 'app-smiles',
-    title: 'App Smiles',
-    tag: 'Case Corporativo · Rethink Tecnologia',
-    domains: ['mobile'],
-    gridSpan: 'featured-secondary',
-    showCardDiagram: true,
-    summary:
-      'Atuação em squad ágil (SCRUM) na evolução do aplicativo mobile Smiles em React Native, implementando interfaces a partir de protótipos no Figma, tagueamento no Firebase e alcançando 95% de cobertura com Jest.',
-    highlights: ['95% cobertura Jest', 'Firebase Analytics', 'Squad SCRUM'],
-    stack: ['React Native', 'TypeScript', 'Jest', 'Testing Library', 'Firebase', 'Figma', 'SCRUM'],
-    overview: {
-      context:
-        'Aplicativo mobile de fidelidade de alto tráfego atendido em squad multidisciplinar na Rethink Tecnologia.',
-      role: 'Desenvolvedor em squad ágil (SCRUM), reproduzindo com fidelidade em React Native os protótipos criados pelo time de Design no Figma, além de implementar tagueamento Firebase e testes unitários.',
-      impact:
-        '95% de cobertura de testes unitários com Jest em módulos críticos e rastreabilidade confiável das jornadas do usuário via Firebase.',
-    },
-    diagram: {
-      id: 'app-smiles',
-      title: 'Diagrama de funcionamento e validação do App Smiles',
-      caption:
-        'Funcionamento no app: interfaces React Native implementadas a partir dos protótipos no Figma disparam eventos para o Firebase Analytics e passam por validação automatizada de 95% no Jest.',
-      viewBoxWidth: 780,
-      viewBoxHeight: 244,
-      nodes: [
-        {
-          id: 'figma',
-          label: 'Protótipos Figma',
-          sublabel: 'Specs de Design',
-          x: 16,
-          y: 88,
-          width: 140,
-          height: 68,
-        },
-        {
-          id: 'rn',
-          label: 'Telas & Fluxos RN',
-          sublabel: 'React Native',
-          x: 226,
-          y: 88,
-          width: 146,
-          height: 68,
-          highlight: true,
-        },
-        {
-          id: 'firebase',
-          label: 'Firebase',
-          sublabel: 'Eventos & Payloads',
-          x: 446,
-          y: 26,
-          width: 148,
-          height: 68,
-        },
-        {
-          id: 'jest',
-          label: 'Suíte Jest',
-          sublabel: '95% Coverage',
-          x: 446,
-          y: 150,
-          width: 148,
-          height: 68,
-          highlight: true,
-        },
-        {
-          id: 'prod',
-          label: 'App em Prod.',
-          sublabel: 'Jornada Validada',
-          x: 648,
-          y: 88,
-          width: 116,
-          height: 68,
-        },
-      ],
-      edges: [
-        { from: 'figma', to: 'rn', label: 'Implementa' },
-        { from: 'rn', to: 'firebase', label: 'Eventos' },
-        { from: 'rn', to: 'jest', label: 'Testes', highlight: true },
-        { from: 'firebase', to: 'prod' },
-        { from: 'jest', to: 'prod', highlight: true },
-      ],
-    },
-    decisions: [
-      {
-        title: 'Suíte unitária rigorosa com meta de 95% de cobertura em Jest e Testing Library',
-        rationale:
-          'Protege jornadas sensíveis de pontos e resgates contra regressões durante entregas contínuas de um aplicativo com grande base de usuários.',
-      },
-      {
-        title: 'Fidelidade visual aos protótipos do Figma e aderência às specs de dados no Firebase',
-        rationale:
-          'Garante que cada fluxo implementado em React Native respeite exatamente o comportamento especificado por Design e dispare os eventos e payloads definidos pelo time de produto.',
-      },
-    ],
-    challenges: [
-      'Testar fluxos assíncronos e navegação React Native com mocks determinísticos para manter 95% de cobertura sem flakiness.',
-      'Garantir que o disparo dos eventos e payloads especificados para o Firebase ocorresse exatamente nos gatilhos corretos de navegação e interação.',
-    ],
-  },
-  {
-    id: 'multiclinica',
-    title: 'Plataforma Multiclínica',
-    tag: 'Case Corporativo',
-    domains: ['backend', 'frontend'],
-    gridSpan: 'compact',
-    showCardDiagram: false,
-    summary:
-      'Modernização do sistema corporativo para matriz e 4 filiais com microserviços NestJS, mensageria assíncrona RabbitMQ e integração em tempo real com a API da Cielo para +3.000 clientes.',
-    highlights: ['NestJS + RabbitMQ', 'API Cielo', '+3.000 clientes'],
-    stack: ['NestJS', 'RabbitMQ', 'API Cielo', 'React.js', 'Next.js', 'Refine', 'PHP (ENEL)'],
-    overview: {
-      context:
-        'Operação multi-unidade (matriz e 4 filiais) da Multiclínica Mais Saúde exigindo alta disponibilidade financeira e modernização gradual de legado.',
-      role: 'Desenvolvedor Full Stack Júnior responsável por microserviços, mensageria, integrações de pagamento e UIs corporativas.',
-      impact:
-        'Processamento e atualização em tempo real de cobranças recorrentes para mais de 3.000 clientes com desacoplamento entre domínios.',
-    },
-    diagram: {
-      id: 'multiclinica',
-      title: 'Arquitetura de microserviços da Plataforma Multiclínica',
-      caption:
-        'Painéis Next.js/Refine acionam microserviços NestJS desacoplados via RabbitMQ para processar cobranças recorrentes na API da Cielo.',
-      viewBoxWidth: 780,
-      viewBoxHeight: 244,
-      nodes: [
-        {
-          id: 'ui',
-          label: 'Admin Next.js',
-          sublabel: 'Matriz + 4 Filiais',
-          x: 16,
-          y: 88,
-          width: 138,
-          height: 68,
-        },
-        {
-          id: 'admin',
-          label: 'MS Admin / Fin',
-          sublabel: 'NestJS Services',
-          x: 222,
-          y: 88,
-          width: 140,
-          height: 68,
-        },
-        {
-          id: 'mq',
-          label: 'RabbitMQ',
-          sublabel: 'Filas & Retries',
-          x: 432,
-          y: 88,
-          width: 132,
-          height: 68,
-          highlight: true,
-        },
-        {
-          id: 'cielo',
-          label: 'MS + API Cielo',
-          sublabel: '+3.000 Clientes',
-          x: 632,
-          y: 26,
-          width: 132,
-          height: 68,
-          highlight: true,
-        },
-        {
-          id: 'legacy',
-          label: 'Legado PHP',
-          sublabel: 'Integração ENEL',
-          x: 632,
-          y: 150,
-          width: 132,
-          height: 68,
-        },
-      ],
-      edges: [
-        { from: 'ui', to: 'admin', label: 'REST' },
-        { from: 'admin', to: 'mq', label: 'Eventos', highlight: true },
-        { from: 'mq', to: 'cielo', label: 'Cielo', highlight: true },
-        { from: 'admin', to: 'legacy', label: 'Sync' },
-      ],
-    },
-    decisions: [
-      {
-        title: 'Separação em microserviços NestJS (Administrativo, Financeiro e Cielo)',
-        rationale:
-          'Permite escalar e implantar integrações de pagamento de forma independente sem interromper agendamentos das 5 unidades.',
-      },
-      {
-        title: 'Comunicação assíncrona orientada a eventos via RabbitMQ',
-        rationale:
-          'Absorve picos de cobrança recorrente e instabilidades externas do gateway com reprocessamento seguro e sem travar a UI.',
-      },
-    ],
-    challenges: [
-      'Sincronizar atualização de status financeiro em tempo real para +3.000 clientes garantindo idempotência nas respostas da API da Cielo.',
-      'Evoluir sistema legado em PHP integrado à ENEL em paralelo à entrega das novas interfaces em React.js/Next.js e Refine.',
-    ],
-  },
-  {
     id: 'master-sheet',
     title: 'Master-Sheet',
     tag: 'Projeto Autoral',
     statusBadge: 'Em desenvolvimento',
     domains: ['backend', 'frontend', 'mobile'],
-    gridSpan: 'compact',
+    gridSpan: 'featured-secondary',
     showCardDiagram: false,
     summary:
       'Monorepo multi-sistema de fichas de RPG e bestiário com Web (React + Vite), Mobile (React Native) e API NestJS, combinando PostgreSQL (usuários, campanhas e fichas) com MongoDB (bestiário e batalhas).',
@@ -568,6 +371,204 @@ export const projects: readonly ProjectItem[] = [
     challenges: [
       'Equilibrar simplicidade extrema no fluxo mobile do hóspede com densidade informacional no painel administrativo Chart.js.',
       'Manter qualidade de código estrita com ESLint (Airbnb + Prettier) e testes em Jest com React Testing Library.',
+    ],
+  },
+  {
+    id: 'app-smiles',
+    title: 'App Smiles',
+    tag: 'Case Corporativo · Rethink Tecnologia',
+    domains: ['mobile'],
+    gridSpan: 'compact',
+    showCardDiagram: true,
+    summary:
+      'Atuação em squad ágil (SCRUM) na evolução do aplicativo mobile Smiles em React Native, implementando interfaces a partir de protótipos no Figma, corrigindo bugs críticos e alcançando 95% de cobertura com Jest.',
+    highlights: ['95% cobertura Jest', 'Firebase Analytics', 'Squad SCRUM'],
+    stack: ['React Native', 'TypeScript', 'Jest', 'Testing Library', 'Firebase', 'Figma', 'SCRUM'],
+    overview: {
+      context:
+        'Aplicativo mobile de fidelidade de alto tráfego atendido em squad multidisciplinar na Rethink Tecnologia.',
+      role: 'Desenvolvedor em squad ágil (SCRUM), reproduzindo com fidelidade em React Native os protótipos criados pelo time de Design no Figma, além de atuar na resolução de bugs críticos, tagueamento Firebase e testes unitários.',
+      impact:
+        '95% de cobertura de testes unitários com Jest em módulos críticos, maior estabilidade em jornadas essenciais como o checkout e rastreabilidade confiável via Firebase.',
+    },
+    diagram: {
+      id: 'app-smiles',
+      title: 'Diagrama de funcionamento e validação do App Smiles',
+      caption:
+        'Funcionamento no app: interfaces React Native implementadas a partir dos protótipos no Figma disparam eventos para o Firebase Analytics e passam por validação automatizada de 95% no Jest.',
+      viewBoxWidth: 780,
+      viewBoxHeight: 244,
+      nodes: [
+        {
+          id: 'figma',
+          label: 'Protótipos Figma',
+          sublabel: 'Specs de Design',
+          x: 16,
+          y: 88,
+          width: 140,
+          height: 68,
+        },
+        {
+          id: 'rn',
+          label: 'Telas & Fluxos RN',
+          sublabel: 'React Native',
+          x: 226,
+          y: 88,
+          width: 146,
+          height: 68,
+          highlight: true,
+        },
+        {
+          id: 'firebase',
+          label: 'Firebase',
+          sublabel: 'Eventos & Payloads',
+          x: 446,
+          y: 26,
+          width: 148,
+          height: 68,
+        },
+        {
+          id: 'jest',
+          label: 'Suíte Jest',
+          sublabel: '95% Coverage',
+          x: 446,
+          y: 150,
+          width: 148,
+          height: 68,
+          highlight: true,
+        },
+        {
+          id: 'prod',
+          label: 'App em Prod.',
+          sublabel: 'Jornada Validada',
+          x: 648,
+          y: 88,
+          width: 116,
+          height: 68,
+        },
+      ],
+      edges: [
+        { from: 'figma', to: 'rn', label: 'Implementa' },
+        { from: 'rn', to: 'firebase', label: 'Eventos' },
+        { from: 'rn', to: 'jest', label: 'Testes', highlight: true },
+        { from: 'firebase', to: 'prod' },
+        { from: 'jest', to: 'prod', highlight: true },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Suíte unitária rigorosa com meta de 95% de cobertura em Jest e Testing Library',
+        rationale:
+          'Protege jornadas sensíveis de pontos, resgates e checkout contra regressões durante entregas contínuas de um aplicativo com grande base de usuários.',
+      },
+      {
+        title: 'Fidelidade visual aos protótipos do Figma e aderência às specs de dados no Firebase',
+        rationale:
+          'Garante que cada fluxo implementado em React Native respeite exatamente o comportamento especificado por Design e dispare os eventos e payloads definidos pelo time de produto.',
+      },
+    ],
+    challenges: [
+      'Diagnóstico e resolução de bugs críticos em fluxos sensíveis do aplicativo, como o fluxo de checkout, preservando a estabilidade e confiabilidade da jornada do usuário.',
+      'Testar fluxos assíncronos e navegação React Native com mocks determinísticos para manter 95% de cobertura sem flakiness.',
+      'Garantir que o disparo dos eventos e payloads especificados para o Firebase ocorresse exatamente nos gatilhos corretos de navegação e interação.',
+    ],
+  },
+  {
+    id: 'multiclinica',
+    title: 'Plataforma Multiclínica',
+    tag: 'Case Corporativo',
+    domains: ['backend', 'frontend'],
+    gridSpan: 'compact',
+    showCardDiagram: true,
+    summary:
+      'Modernização do sistema corporativo para matriz e 4 filiais com microserviços NestJS, mensageria assíncrona RabbitMQ e integração em tempo real com a API da Cielo para +3.000 clientes.',
+    highlights: ['NestJS + RabbitMQ', 'API Cielo', '+3.000 clientes'],
+    stack: ['NestJS', 'RabbitMQ', 'API Cielo', 'React.js', 'Next.js', 'Refine', 'PHP (ENEL)'],
+    overview: {
+      context:
+        'Operação multi-unidade (matriz e 4 filiais) da Multiclínica Mais Saúde exigindo alta disponibilidade financeira e modernização gradual de legado.',
+      role: 'Desenvolvedor Full Stack Júnior responsável por microserviços, mensageria, integrações de pagamento e UIs corporativas.',
+      impact:
+        'Processamento e atualização em tempo real de cobranças recorrentes para mais de 3.000 clientes com desacoplamento entre domínios.',
+    },
+    diagram: {
+      id: 'multiclinica',
+      title: 'Arquitetura de microserviços da Plataforma Multiclínica',
+      caption:
+        'Painéis Next.js/Refine acionam microserviços NestJS desacoplados via RabbitMQ para processar cobranças recorrentes na API da Cielo.',
+      viewBoxWidth: 780,
+      viewBoxHeight: 244,
+      nodes: [
+        {
+          id: 'ui',
+          label: 'Admin Next.js',
+          sublabel: 'Matriz + 4 Filiais',
+          x: 16,
+          y: 88,
+          width: 138,
+          height: 68,
+        },
+        {
+          id: 'admin',
+          label: 'MS Admin / Fin',
+          sublabel: 'NestJS Services',
+          x: 222,
+          y: 88,
+          width: 140,
+          height: 68,
+        },
+        {
+          id: 'mq',
+          label: 'RabbitMQ',
+          sublabel: 'Filas & Retries',
+          x: 432,
+          y: 88,
+          width: 132,
+          height: 68,
+          highlight: true,
+        },
+        {
+          id: 'cielo',
+          label: 'MS + API Cielo',
+          sublabel: '+3.000 Clientes',
+          x: 632,
+          y: 26,
+          width: 132,
+          height: 68,
+          highlight: true,
+        },
+        {
+          id: 'legacy',
+          label: 'Legado PHP',
+          sublabel: 'Integração ENEL',
+          x: 632,
+          y: 150,
+          width: 132,
+          height: 68,
+        },
+      ],
+      edges: [
+        { from: 'ui', to: 'admin', label: 'REST' },
+        { from: 'admin', to: 'mq', label: 'Eventos', highlight: true },
+        { from: 'mq', to: 'cielo', label: 'Cielo', highlight: true },
+        { from: 'admin', to: 'legacy', label: 'Sync' },
+      ],
+    },
+    decisions: [
+      {
+        title: 'Separação em microserviços NestJS (Administrativo, Financeiro e Cielo)',
+        rationale:
+          'Permite escalar e implantar integrações de pagamento de forma independente sem interromper agendamentos das 5 unidades.',
+      },
+      {
+        title: 'Comunicação assíncrona orientada a eventos via RabbitMQ',
+        rationale:
+          'Absorve picos de cobrança recorrente e instabilidades externas do gateway com reprocessamento seguro e sem travar a UI.',
+      },
+    ],
+    challenges: [
+      'Sincronizar atualização de status financeiro em tempo real para +3.000 clientes garantindo idempotência nas respostas da API da Cielo.',
+      'Evoluir sistema legado em PHP integrado à ENEL em paralelo à entrega das novas interfaces em React.js/Next.js e Refine.',
     ],
   },
 ];

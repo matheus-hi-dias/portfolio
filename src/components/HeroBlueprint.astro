@@ -9,22 +9,22 @@ const { metrics } = Astro.props;
 ---
 
 <aside
-  aria-label="Resumo arquitetural e métricas"
+  aria-label="Resumo técnico e métricas"
   class="rounded-lg border border-border bg-surface p-5 sm:p-6"
 >
   <div class="flex items-center justify-between border-b border-border pb-3.5">
-    <span class="font-mono text-xs text-ink-subtle">Visão de Arquitetura</span>
-    <span class="font-mono text-xs text-crimson-soft">Full Stack · Web & Mobile</span>
+    <span class="font-mono text-xs text-ink-subtle">Resumo Técnico</span>
+    <span class="font-mono text-xs text-crimson-soft">Front-End · Mobile · Full Stack</span>
   </div>
 
   <div class="my-5 rounded border border-border bg-obsidian p-3.5">
     <svg
-      viewBox="0 0 420 176"
+      viewBox="0 0 440 176"
       class="h-auto w-full"
       role="img"
-      aria-label="Esquema de arquitetura entre clientes web e mobile, APIs e camada de segurança e mensageria"
+      aria-label="Esquema destacando Front-End e Mobile no centro, conectados a UX, qualidade e serviços de Back-End, segurança e IA"
     >
-      <title>Esquema de arquitetura Full Stack</title>
+      <title>Resumo técnico centrado em Front-End e Mobile</title>
       <defs>
         <marker
           id="hero-arrow"
@@ -50,30 +50,30 @@ const { metrics } = Astro.props;
         </marker>
       </defs>
 
-      <rect x="10" y="16" width="114" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
-      <text x="67" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Web SPA</text>
-      <text x="67" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">React · Next.js</text>
+      <rect x="8" y="16" width="122" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="69" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">UX & Interfaces</text>
+      <text x="69" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">Figma · A11y</text>
 
-      <rect x="10" y="100" width="114" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
-      <text x="67" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Mobile App</text>
-      <text x="67" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">React Native</text>
+      <rect x="8" y="100" width="122" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="69" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Qualidade</text>
+      <text x="69" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">Zod · Jest 95%</text>
 
-      <rect x="154" y="56" width="116" height="64" rx="6" fill="#171C28" stroke="#E11D48" stroke-width="1.4" />
-      <text x="212" y="84" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="500" font-family="var(--font-mono)">APIs & Core</text>
-      <text x="212" y="102" text-anchor="middle" fill="#FB7185" font-size="9.5" font-family="var(--font-mono)">NestJS · FastAPI</text>
+      <rect x="156" y="56" width="128" height="64" rx="6" fill="#171C28" stroke="#E11D48" stroke-width="1.5" />
+      <text x="220" y="84" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="600" font-family="var(--font-mono)">Front-End & Mobile</text>
+      <text x="220" y="102" text-anchor="middle" fill="#FB7185" font-size="9.5" font-family="var(--font-mono)">React · Next · RN</text>
 
-      <rect x="298" y="16" width="112" height="58" rx="6" fill="#12161F" stroke="#E11D48" stroke-width="1.2" />
-      <text x="354" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Segurança</text>
-      <text x="354" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">PII · JWT · RBAC</text>
+      <rect x="310" y="16" width="122" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="371" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">APIs & Serviços</text>
+      <text x="371" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">NestJS · FastAPI</text>
 
-      <rect x="298" y="100" width="112" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
-      <text x="354" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Async & IA</text>
-      <text x="354" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">RabbitMQ · Gemini</text>
+      <rect x="310" y="100" width="122" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="371" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Segurança & IA</text>
+      <text x="371" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">LGPD · Gemini</text>
 
-      <path d="M 124 45 L 152 78" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
-      <path d="M 124 129 L 152 98" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
-      <path d="M 270 78 L 296 45" stroke="#E11D48" stroke-width="1.5" fill="none" marker-end="url(#hero-arrow-crimson)" />
-      <path d="M 270 98 L 296 129" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
+      <path d="M 130 45 L 154 78" stroke="#E11D48" stroke-width="1.4" fill="none" marker-end="url(#hero-arrow-crimson)" />
+      <path d="M 130 129 L 154 98" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
+      <path d="M 284 78 L 308 45" stroke="#E11D48" stroke-width="1.4" fill="none" marker-end="url(#hero-arrow-crimson)" />
+      <path d="M 284 98 L 308 129" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
     </svg>
   </div>
 

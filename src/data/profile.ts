@@ -1,16 +1,16 @@
 import type { ProfileData } from './types';
 
 export const profile: ProfileData = {
-  name: 'Matheus Henrique',
-  shortName: 'MH',
-  title: 'Matheus Henrique — Desenvolvedor Full Stack',
-  headline: 'Matheus Henrique — Desenvolvedor Full Stack',
+  name: 'Matheus Dias',
+  shortName: 'MD',
+  title: 'Matheus Dias — Desenvolvedor Full Stack',
+  headline: 'Matheus Dias — Desenvolvedor Full Stack',
   availabilityBadge: 'Disponível para oportunidades CLT / PJ / Freelance',
   subtitle:
     'Especialista em aplicações web e mobile escaláveis com React, React Native, TypeScript, Node.js/NestJS e Python/FastAPI.',
   email: 'matheushidias.dev@gmail.com',
   cvPath: '/cv-matheus-henrique.pdf',
-  cvDownloadName: 'CV-Matheus-Henrique.pdf',
+  cvDownloadName: 'CV-Matheus-Dias.pdf',
   socialLinks: [
     {
       label: 'GitHub',

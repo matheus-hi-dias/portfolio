@@ -1,7 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#0A0C10" />
-  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#1E2433" stroke-width="2" />
-  <path d="M14 44V20H20.5L26 32.5L31.5 20H38V44H32.5V29.5L27.5 40.5H24.5L19.5 29.5V44H14Z" fill="#F1F5F9" />
-  <path d="M42 20H47.5V29.5H50V20H55.5V44H50V34.5H47.5V44H42V20Z" fill="#F1F5F9" />
-  <rect x="14" y="49" width="41.5" height="3.5" rx="1.75" fill="#E11D48" />
+  <style>
+    .bg { fill: #0A0C10; }
+    .border { stroke: #1E2433; }
+    .ink { fill: #F1F5F9; }
+    .accent { fill: #E11D48; }
+
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #F8FAFC; }
+      .border { stroke: #CBD5E1; }
+      .ink { fill: #0A0C10; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="12" />
+  <rect class="border" x="2" y="2" width="60" height="60" rx="10" stroke-width="2" />
+  <path
+    class="ink"
+    d="M10 44V20H15.5L20.5 31.5L25.5 20H31V44H26V29L21.8 38.5H19.2L15 29V44H10Z"
+  />
+  <path
+    class="ink"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M36 20H44.5C50.5 20 54 23.8 54 32C54 40.2 50.5 44 44.5 44H36V20ZM41.2 24.4V39.6H44.2C47.5 39.6 48.8 37.3 48.8 32C48.8 26.7 47.5 24.4 44.2 24.4H41.2Z"
+  />
+  <rect class="accent" x="10" y="49" width="44" height="3.5" rx="1.75" />
 </svg>
