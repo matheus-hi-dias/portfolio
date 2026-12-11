@@ -1,5 +1,5 @@
 export type ProjectId =
-  | 'homeotag'
+  | 'clinical-support-saas'
   | 'app-smiles'
   | 'multiclinica'
   | 'master-sheet'
@@ -44,6 +44,13 @@ export interface ArchitectureDecision {
   readonly rationale: string;
 }
 
+export interface ProjectImage {
+  readonly src: string;
+  readonly alt: string;
+  readonly caption: string;
+  readonly orientation?: 'landscape' | 'portrait';
+}
+
 export interface ProjectOverview {
   readonly context: string;
   readonly role: string;
@@ -61,6 +68,7 @@ export interface ProjectItem {
   readonly summary: string;
   readonly highlights: readonly string[];
   readonly stack: readonly string[];
+  readonly images?: readonly ProjectImage[];
   readonly repoUrl?: string;
   readonly demoUrl?: string;
   readonly overview: ProjectOverview;

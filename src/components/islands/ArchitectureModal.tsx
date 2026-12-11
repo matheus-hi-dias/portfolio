@@ -22,6 +22,7 @@ export interface ArchitectureModalProps {
 export function ArchitectureModal({ projects }: ArchitectureModalProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
+  const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -39,6 +40,7 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
       }
 
       setActiveTab('overview');
+      setActiveImageIndex(0);
       setActiveProject(matched);
     },
     [projects],
@@ -148,6 +150,9 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
     return null;
   }
 
+  const projectImages = activeProject.images ?? [];
+  const activeImage = projectImages[activeImageIndex] ?? projectImages[0];
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
@@ -186,7 +191,7 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
             ref={closeButtonRef}
             type="button"
             onClick={closeModal}
-            aria-label="Fechar modal de arquitetura"
+            aria-label="Fechar detalhes do projeto"
             className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded border border-border bg-obsidian text-ink-muted transition-colors hover:border-crimson-soft hover:text-ink"
           >
             <svg
@@ -208,7 +213,7 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
 
         <div
           role="tablist"
-          aria-label="Seções da arquitetura do projeto"
+          aria-label="Seções de detalhes do projeto"
           className="flex flex-wrap gap-2 border-b border-border bg-obsidian/60 px-5 py-3 sm:px-6"
         >
           {MODAL_TABS.map((tab, index) => {
@@ -244,6 +249,45 @@ export function ArchitectureModal({ projects }: ArchitectureModalProps) {
               aria-labelledby="arch-tab-overview"
               className="space-y-5"
             >
+              {activeImage ? (
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h4 className="font-mono text-xs text-ink-subtle">Telas do projeto</h4>
+                    {projectImages.length > 1 ? (
+                      <div className="flex items-center gap-1.5" role="group" aria-label="Selecionar tela">
+                        {projectImages.map((image, index) => {
+                          const isCurrent = index === activeImageIndex;
+                          return (
+                            <button
+                              key={image.src}
+                              type="button"
+                              onClick={() => setActiveImageIndex(index)}
+                              aria-pressed={isCurrent}
+                              className={`cursor-pointer rounded border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                isCurrent
+                                  ? 'border-crimson bg-crimson text-white'
+                                  : 'border-border bg-obsidian text-ink-muted hover:border-crimson-soft hover:text-ink'
+                              }`}
+                            >
+                              Tela {index + 1}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div className="flex items-center justify-center overflow-hidden rounded-lg border border-border bg-obsidian p-3">
+                    <img
+                      src={activeImage.src}
+                      alt={activeImage.alt}
+                      className="max-h-80 w-auto max-w-full rounded object-contain"
+                    />
+                  </div>
+                  <p className="text-xs leading-relaxed text-ink-muted">{activeImage.caption}</p>
+                </div>
+              ) : null}
+
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                 <div className="rounded border border-border bg-obsidian p-4">
                   <h4 className="font-mono text-xs text-ink-subtle">Contexto</h4>

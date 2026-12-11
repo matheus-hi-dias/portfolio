@@ -16,7 +16,7 @@ describe('architectureEvents', () => {
   it('queues and consumes pending pre-hydration project IDs once', () => {
     const store: PendingArchitectureStore = {};
 
-    queueArchitectureOpen(store, 'homeotag');
+    queueArchitectureOpen(store, 'clinical-support-saas');
     queueArchitectureOpen(store, 'scan-clean');
 
     expect(consumePendingArchitectureOpen(store)).toBe('scan-clean');
@@ -24,7 +24,7 @@ describe('architectureEvents', () => {
   });
 
   it('finds projects by id and returns undefined when missing', () => {
-    expect(findProjectById(projects, 'homeotag')?.title).toBe('Homeotag');
+    expect(findProjectById(projects, 'clinical-support-saas')?.title).toBe('SaaS de Apoio Clínico');
     expect(findProjectById(projects, 'scan-clean')?.title).toBe('Scan Clean');
     expect(findProjectById(projects, 'nonexistent')).toBeUndefined();
   });

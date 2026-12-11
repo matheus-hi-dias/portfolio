@@ -2,14 +2,14 @@ import type { ProjectItem } from './types';
 
 export const projects: readonly ProjectItem[] = [
   {
-    id: 'homeotag',
-    title: 'Homeotag',
+    id: 'clinical-support-saas',
+    title: 'SaaS de Apoio Clínico',
     tag: 'Arquitetura & Código Privado',
     domains: ['backend', 'frontend'],
     gridSpan: 'featured-primary',
-    showCardDiagram: true,
+    showCardDiagram: false,
     summary:
-      'SaaS de apoio clínico e repertorização construído em Arquitetura Hexagonal com Python 3.12 (FastAPI), criptografia PII em nível de campo sob LGPD/HIPAA, RBAC, assistente com Gemini API e front-end em React 19.',
+      'Plataforma clínica construída em Arquitetura Hexagonal com Python 3.12 (FastAPI), criptografia PII em nível de campo sob LGPD/HIPAA, RBAC, assistente com Gemini API e front-end em React 19.',
     highlights: ['Arquitetura Hexagonal', 'Criptografia PII (LGPD/HIPAA)', 'Gemini API'],
     stack: [
       'Python 3.12',
@@ -23,16 +23,30 @@ export const projects: readonly ProjectItem[] = [
       'Zod',
       'jsPDF',
     ],
+    images: [
+      {
+        src: '/projects/clinical-support-saas-dashboard.png',
+        alt: 'Visão geral do painel clínico com resumo de consultas, pacientes e atalhos operacionais',
+        caption: 'Painel clínico em React 19 com resumo diário de atendimentos, acompanhamentos e i18n.',
+        orientation: 'landscape',
+      },
+      {
+        src: '/projects/clinical-support-saas-ai-chat.png',
+        alt: 'Tela do assistente virtual clínico integrado à API do Google Gemini com contexto de paciente',
+        caption: 'Assistente virtual integrado ao Google Gemini API com seletor de contexto clínico.',
+        orientation: 'landscape',
+      },
+    ],
     overview: {
       context:
-        'Plataforma SaaS voltada ao apoio clínico e repertorização médica, lidando diretamente com prontuários e dados sensíveis de pacientes.',
+        'Plataforma SaaS voltada ao apoio clínico e gestão de atendimentos, lidando diretamente com prontuários e dados sensíveis de pacientes.',
       role: 'Concepção arquitetural e desenvolvimento Full Stack end-to-end (Back-End, Segurança e SPA React 19).',
       impact:
         'Domínio clínico 100% isolado de drivers externos via Ports & Adapters, conformidade LGPD/HIPAA por design e geração assistida por IA sem exposição de PII.',
     },
     diagram: {
-      id: 'homeotag',
-      title: 'Diagrama arquitetural do Homeotag',
+      id: 'clinical-support-saas',
+      title: 'Diagrama arquitetural do SaaS de Apoio Clínico',
       caption:
         'Fluxo Hexagonal: SPA React 19 autentica via JWT/RBAC, atravessa Ports & Adapters em FastAPI e protege dados clínicos antes da persistência ou chamada ao Gemini.',
       viewBoxWidth: 780,
@@ -97,7 +111,7 @@ export const projects: readonly ProjectItem[] = [
       {
         title: 'Arquitetura Hexagonal (Ports & Adapters) em FastAPI assíncrono',
         rationale:
-          'Isola as regras de repertorização clínica dos adaptadores de banco, provedor de IA e camada HTTP, permitindo testar casos de uso em Pytest com dublês em memória.',
+          'Isola as regras de negócio clínico dos adaptadores de banco, provedor de IA e camada HTTP, permitindo testar casos de uso em Pytest com dublês em memória.',
       },
       {
         title: 'Criptografia a nível de campo para dados PII e prontuários',
@@ -124,95 +138,95 @@ export const projects: readonly ProjectItem[] = [
     gridSpan: 'featured-secondary',
     showCardDiagram: true,
     summary:
-      'Atuação em squad ágil (SCRUM) na evolução do aplicativo mobile Smiles em React Native, alcançando 95% de cobertura de testes automatizados com Jest e tagueamento de dados com Firebase.',
+      'Atuação em squad ágil (SCRUM) na evolução do aplicativo mobile Smiles em React Native, implementando interfaces a partir de protótipos no Figma, tagueamento no Firebase e alcançando 95% de cobertura com Jest.',
     highlights: ['95% cobertura Jest', 'Firebase Analytics', 'Squad SCRUM'],
     stack: ['React Native', 'TypeScript', 'Jest', 'Testing Library', 'Firebase', 'Figma', 'SCRUM'],
     overview: {
       context:
         'Aplicativo mobile de fidelidade de alto tráfego atendido em squad multidisciplinar na Rethink Tecnologia.',
-      role: 'Desenvolvedor em squad ágil (SCRUM), colaborando diretamente com Engenharia, QA e Design no Figma.',
+      role: 'Desenvolvedor em squad ágil (SCRUM), reproduzindo com fidelidade em React Native os protótipos criados pelo time de Design no Figma, além de implementar tagueamento Firebase e testes unitários.',
       impact:
-        '95% de cobertura de testes unitários com Jest em módulos críticos e rastreabilidade confiável de jornada do usuário via Firebase.',
+        '95% de cobertura de testes unitários com Jest em módulos críticos e rastreabilidade confiável das jornadas do usuário via Firebase.',
     },
     diagram: {
       id: 'app-smiles',
-      title: 'Diagrama de fluxo do App Smiles',
+      title: 'Diagrama de funcionamento e validação do App Smiles',
       caption:
-        'Entrega contínua mobile: telas React Native alinhadas ao Figma passam por suíte Jest (95%) e emitem telemetria estruturada ao Firebase.',
+        'Funcionamento no app: interfaces React Native implementadas a partir dos protótipos no Figma disparam eventos para o Firebase Analytics e passam por validação automatizada de 95% no Jest.',
       viewBoxWidth: 780,
       viewBoxHeight: 244,
       nodes: [
         {
           id: 'figma',
-          label: 'Design System',
-          sublabel: 'Figma Specs',
+          label: 'Protótipos Figma',
+          sublabel: 'Specs de Design',
           x: 16,
           y: 88,
-          width: 138,
+          width: 140,
           height: 68,
         },
         {
           id: 'rn',
-          label: 'App Smiles',
+          label: 'Telas & Fluxos RN',
           sublabel: 'React Native',
           x: 226,
           y: 88,
-          width: 142,
-          height: 68,
-          highlight: true,
-        },
-        {
-          id: 'jest',
-          label: 'Suíte Jest',
-          sublabel: '95% Coverage',
-          x: 444,
-          y: 26,
-          width: 140,
+          width: 146,
           height: 68,
           highlight: true,
         },
         {
           id: 'firebase',
           label: 'Firebase',
-          sublabel: 'Event Tagging',
-          x: 444,
-          y: 150,
-          width: 140,
+          sublabel: 'Eventos & Payloads',
+          x: 446,
+          y: 26,
+          width: 148,
           height: 68,
         },
         {
-          id: 'squad',
-          label: 'Release SCRUM',
-          sublabel: 'Monitoramento',
-          x: 644,
+          id: 'jest',
+          label: 'Suíte Jest',
+          sublabel: '95% Coverage',
+          x: 446,
+          y: 150,
+          width: 148,
+          height: 68,
+          highlight: true,
+        },
+        {
+          id: 'prod',
+          label: 'App em Prod.',
+          sublabel: 'Jornada Validada',
+          x: 648,
           y: 88,
-          width: 120,
+          width: 116,
           height: 68,
         },
       ],
       edges: [
-        { from: 'figma', to: 'rn', label: 'Tokens' },
-        { from: 'rn', to: 'jest', label: 'CI Gate', highlight: true },
+        { from: 'figma', to: 'rn', label: 'Implementa' },
         { from: 'rn', to: 'firebase', label: 'Eventos' },
-        { from: 'jest', to: 'squad' },
-        { from: 'firebase', to: 'squad' },
+        { from: 'rn', to: 'jest', label: 'Testes', highlight: true },
+        { from: 'firebase', to: 'prod' },
+        { from: 'jest', to: 'prod', highlight: true },
       ],
     },
     decisions: [
       {
-        title: 'Gate de 95% de cobertura com Jest e Testing Library',
+        title: 'Suíte unitária rigorosa com meta de 95% de cobertura em Jest e Testing Library',
         rationale:
-          'Protege jornadas sensíveis de pontos e resgates contra regressões em releases frequentes de um app com grande base de usuários.',
+          'Protege jornadas sensíveis de pontos e resgates contra regressões durante entregas contínuas de um aplicativo com grande base de usuários.',
       },
       {
-        title: 'Camada centralizada de tagueamento para Firebase',
+        title: 'Fidelidade visual aos protótipos do Figma e aderência às specs de dados no Firebase',
         rationale:
-          'Padroniza nomes e payloads de eventos entre fluxos de navegação sem poluir os componentes visuais com regras de analytics.',
+          'Garante que cada fluxo implementado em React Native respeite exatamente o comportamento especificado por Design e dispare os eventos e payloads definidos pelo time de produto.',
       },
     ],
     challenges: [
       'Testar fluxos assíncronos e navegação React Native com mocks determinísticos para manter 95% de cobertura sem flakiness.',
-      'Validar consistência de eventos Firebase durante sprints curtas em squad ágil junto ao time de produto.',
+      'Garantir que o disparo dos eventos e payloads especificados para o Firebase ocorresse exatamente nos gatilhos corretos de navegação e interação.',
     ],
   },
   {
@@ -318,99 +332,121 @@ export const projects: readonly ProjectItem[] = [
     title: 'Master-Sheet',
     tag: 'Projeto Autoral',
     statusBadge: 'Em desenvolvimento',
-    domains: ['backend', 'frontend'],
+    domains: ['backend', 'frontend', 'mobile'],
     gridSpan: 'compact',
     showCardDiagram: false,
     summary:
-      'Monorepo multi-sistema de fichas de RPG combinando React + Vite e NestJS com persistência híbrida em PostgreSQL (dados relacionais) e MongoDB (schemas dinâmicos por sistema).',
-    highlights: ['Monorepo Multi-Sistema', 'PostgreSQL + MongoDB', 'NestJS + React'],
-    stack: ['React', 'Vite', 'TypeScript', 'NestJS', 'PostgreSQL', 'MongoDB'],
+      'Monorepo multi-sistema de fichas de RPG e bestiário com Web (React + Vite), Mobile (React Native) e API NestJS, combinando PostgreSQL (usuários, campanhas e fichas) com MongoDB (bestiário e batalhas).',
+    highlights: ['Web + Mobile + API', 'PostgreSQL + MongoDB', 'Bestiário & Batalhas'],
+    stack: [
+      'React',
+      'Vite',
+      'React Native',
+      'TypeScript',
+      'NestJS',
+      'PostgreSQL',
+      'MongoDB',
+    ],
     repoUrl: 'https://github.com/matheus-hi-dias/master-sheet',
+    images: [
+      {
+        src: '/projects/master-sheet-model-builder.png',
+        alt: 'Construtor de templates de fichas de RPG do Master-Sheet com pré-visualização em tempo real',
+        caption: 'Builder de templates multi-sistema com abas dinâmicas e Live Preview em tempo real.',
+        orientation: 'landscape',
+      },
+      {
+        src: '/projects/master-sheet-sheets.png',
+        alt: 'Tela de listagem e busca de fichas de personagens do Master-Sheet',
+        caption: 'Listagem de fichas com filtros por nome, tags e operadores lógicos.',
+        orientation: 'landscape',
+      },
+    ],
     overview: {
       context:
-        'Projeto autoral concebido para suportar múltiplos sistemas de RPG em uma única plataforma extensível de criação e gestão de fichas.',
-      role: 'Arquiteto e desenvolvedor Full Stack do monorepo.',
+        'Projeto autoral concebido como plataforma multi-sistema de RPG cobrindo Web, aplicativo Mobile e Back-End em monorepo.',
+      role: 'Arquiteto e desenvolvedor Full Stack & Mobile do monorepo (React + Vite, React Native e NestJS).',
       impact:
-        'Modelo híbrido de dados que evita migrations rígidas para atributos específicos de cada sistema sem abrir mão da integridade relacional.',
+        'Separação clara de persistência: PostgreSQL garante integridade relacional para usuários, campanhas e fichas, enquanto MongoDB dá flexibilidade ao CRUD de monstros do bestiário e histórico de batalhas.',
     },
     diagram: {
       id: 'master-sheet',
-      title: 'Arquitetura híbrida do Master-Sheet',
+      title: 'Arquitetura multi-plataforma do Master-Sheet',
       caption:
-        'Monorepo compartilhando contratos TypeScript entre React/Vite e NestJS, separando identidade relacional (PostgreSQL) de fichas dinâmicas (MongoDB).',
+        'Clientes Web (React + Vite) e Mobile (React Native) consomem a API NestJS, persistindo fichas e campanhas no PostgreSQL e o bestiário com batalhas no MongoDB.',
       viewBoxWidth: 780,
       viewBoxHeight: 244,
       nodes: [
         {
           id: 'web',
-          label: 'React + Vite',
-          sublabel: 'Editor de Fichas',
+          label: 'Web (React + Vite)',
+          sublabel: 'Builder & Fichas',
           x: 16,
-          y: 88,
-          width: 140,
+          y: 26,
+          width: 156,
           height: 68,
         },
         {
-          id: 'shared',
-          label: 'Shared Types',
-          sublabel: 'Monorepo Contracts',
-          x: 224,
-          y: 88,
-          width: 142,
+          id: 'mobile',
+          label: 'Mobile App',
+          sublabel: 'React Native',
+          x: 16,
+          y: 150,
+          width: 156,
           height: 68,
         },
         {
           id: 'api',
           label: 'NestJS API',
-          sublabel: 'Multi-Sistema',
-          x: 436,
+          sublabel: 'Contratos Monorepo',
+          x: 268,
           y: 88,
-          width: 130,
+          width: 154,
           height: 68,
           highlight: true,
         },
         {
           id: 'pg',
           label: 'PostgreSQL',
-          sublabel: 'Auth & Campanhas',
-          x: 636,
+          sublabel: 'Fichas & Campanhas',
+          x: 564,
           y: 26,
-          width: 128,
+          width: 196,
           height: 68,
         },
         {
           id: 'mongo',
           label: 'MongoDB',
-          sublabel: 'Schemas RPG',
-          x: 636,
+          sublabel: 'Bestiário & Batalhas',
+          x: 564,
           y: 150,
-          width: 128,
+          width: 196,
           height: 68,
           highlight: true,
         },
       ],
       edges: [
-        { from: 'web', to: 'shared', label: 'Types' },
-        { from: 'shared', to: 'api', label: 'REST' },
-        { from: 'api', to: 'pg', label: 'SQL' },
-        { from: 'api', to: 'mongo', label: 'Docs', highlight: true },
+        { from: 'web', to: 'api', label: 'REST' },
+        { from: 'mobile', to: 'api', label: 'REST' },
+        { from: 'api', to: 'pg', label: 'Relacional' },
+        { from: 'api', to: 'mongo', label: 'Documentos', highlight: true },
       ],
     },
     decisions: [
       {
-        title: 'Persistência políglota (PostgreSQL + MongoDB)',
+        title: 'Persistência políglota entre PostgreSQL e MongoDB por natureza de domínio',
         rationale:
-          'Usuários, permissões e campanhas vivem em PostgreSQL; estruturas variáveis de fichas por regra de RPG vivem em documentos MongoDB.',
+          'Usuários, campanhas e fichas de RPG vivem em PostgreSQL com integridade relacional; o bestiário (CRUD de monstros de múltiplos sistemas) e o registro de batalhas contra eles usam MongoDB para acomodar atributos e habilidades variáveis sem migrations rígidas.',
       },
       {
-        title: 'Monorepo com contratos TypeScript compartilhados',
+        title: 'Monorepo compartilhando contratos entre NestJS, Web (React + Vite) e Mobile (React Native)',
         rationale:
-          'Elimina divergência entre payloads da API NestJS e formulários no React + Vite.',
+          'Evita divergência de payloads entre os clientes desktop e mobile e acelera a evolução conjunta de modelos e batalhas.',
       },
     ],
     challenges: [
-      'Projetar abstração de regras capaz de renderizar e validar fichas de sistemas distintos sem duplicar componentes de UI.',
-      'Coordenar consistência referencial entre registros de campanha no PostgreSQL e documentos de ficha no MongoDB.',
+      'Projetar o builder de templates capaz de validar e pré-visualizar fichas de sistemas distintos em Web e React Native.',
+      'Manter consistência entre entidades relacionais no PostgreSQL (fichas e campanhas) e os registros dinâmicos de monstros e batalhas no MongoDB.',
     ],
   },
   {
@@ -421,7 +457,7 @@ export const projects: readonly ProjectItem[] = [
     gridSpan: 'compact',
     showCardDiagram: false,
     summary:
-      'Plataforma web de autoatendimento e gestão de lavanderia hoteleira via QR Code no quarto, unindo fluxo passwordless com painel operacional e métricas financeiras em Next.js 14.',
+      'Plataforma web de autoatendimento e gestão de lavanderia hoteleira via QR Code no quarto, substituindo o fluxo manual de telefone e formulários em papel por pedidos digitais direto para a fila.',
     highlights: ['QR Code Passwordless', 'Zod + Hook Form', 'Chart.js + Jest'],
     stack: [
       'Next.js 14',
@@ -433,12 +469,26 @@ export const projects: readonly ProjectItem[] = [
       'Chart.js',
       'Jest + RTL',
     ],
+    images: [
+      {
+        src: '/projects/scan-clean-admin.png',
+        alt: 'Painel administrativo do Scan Clean com métricas financeiras em gráfico e transações de pedidos',
+        caption: 'Painel administrativo com faturamento diário, volume por dia da semana e transações.',
+        orientation: 'landscape',
+      },
+      {
+        src: '/projects/scan-clean-guest.png',
+        alt: 'Tela mobile do hóspede no Scan Clean confirmando peças, lavagem rápida e resumo do pedido',
+        caption: 'Fluxo mobile do hóspede via QR Code: personalização de peças, urgência e resumo.',
+        orientation: 'portrait',
+      },
+    ],
     overview: {
       context:
         'Plataforma hoteleira para que hóspedes solicitem, personalizem e acompanhem lavagens direto do quarto, enquanto lavanderia e gestão operam fila e faturamento.',
       role: 'Desenvolvedor Front-End responsável pelo fluxo mobile do hóspede e painel administrativo.',
       impact:
-        'Eliminação de cadastro prévio no mobile e cálculo determinístico de peças, modalidades (lavar, passar, urgência) e fila operacional.',
+        'Eliminou a cadeia manual anterior (hóspede liga para a recepção → recepção aciona a camareira → camareira vai ao quarto preencher papel com peças/modalidades e recolher a roupa), entregando pedidos validados via QR Code direto para a fila da lavanderia.',
     },
     diagram: {
       id: 'scan-clean',
@@ -507,12 +557,12 @@ export const projects: readonly ProjectItem[] = [
       {
         title: 'Fluxo passwordless via QR Code com validação por código curto do quarto',
         rationale:
-          'Remove qualquer barreira de login para o hóspede no celular, mantendo conferência segura do quarto solicitante.',
+          'Remove qualquer barreira de login para o hóspede no celular e substitui o acionamento manual por telefone/papel, mantendo conferência segura do quarto solicitante.',
       },
       {
         title: 'Schemas Zod + React Hook Form no cálculo dinâmico de peças e serviços',
         rationale:
-          'Garante consistência estrita entre opções de lavagem, passar e taxa de urgência antes do envio imediato à fila da lavanderia.',
+          'Garante consistência estrita entre opções de lavar, passar e taxa de urgência antes do envio imediato à fila da lavanderia.',
       },
     ],
     challenges: [

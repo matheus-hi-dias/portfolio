@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { experience } from '../src/data/experience';
 import { profile } from '../src/data/profile';
@@ -12,12 +14,12 @@ import {
 
 function createValidDataset(): PortfolioDataset {
   const sampleProject: ProjectItem = {
-    id: 'homeotag',
-    title: 'Homeotag',
+    id: 'clinical-support-saas',
+    title: 'SaaS de Apoio Clínico',
     tag: 'Arquitetura & Código Privado',
     domains: ['backend', 'frontend'],
     gridSpan: 'featured-primary',
-    showCardDiagram: true,
+    showCardDiagram: false,
     summary: 'Plataforma clínica com arquitetura hexagonal.',
     highlights: ['LGPD/HIPAA', 'Gemini API'],
     stack: ['Python 3.12', 'FastAPI', 'React 19'],
@@ -27,11 +29,11 @@ function createValidDataset(): PortfolioDataset {
       impact: 'Segurança e rastreabilidade clínica.',
     },
     diagram: {
-      id: 'homeotag',
-      title: 'Arquitetura Homeotag',
+      id: 'clinical-support-saas',
+      title: 'Arquitetura SaaS de Apoio Clínico',
       caption: 'Fluxo principal',
-      viewBoxWidth: 640,
-      viewBoxHeight: 240,
+      viewBoxWidth: 780,
+      viewBoxHeight: 244,
       nodes: [
         { id: 'client', label: 'React 19', x: 20, y: 80, width: 140, height: 64 },
         { id: 'api', label: 'FastAPI', x: 240, y: 80, width: 140, height: 64, highlight: true },
@@ -161,6 +163,32 @@ describe('validatePortfolioData', () => {
     expect(errors.some((e) => e.includes('decisions'))).toBe(true);
     expect(errors.some((e) => e.includes('missing-node'))).toBe(true);
   });
+
+  it('rejects invalid image metadata on projects', () => {
+    const base = createValidDataset();
+    const firstProject = base.projects[0];
+
+    const brokenImages: PortfolioDataset = {
+      ...base,
+      projects: [
+        {
+          ...firstProject,
+          images: [
+            {
+              src: 'projects/missing-slash.png',
+              alt: '   ',
+              caption: '',
+            },
+          ],
+        },
+      ],
+    };
+
+    const errors = validatePortfolioData(brokenImages);
+    expect(errors.some((e) => e.includes('image src'))).toBe(true);
+    expect(errors.some((e) => e.includes('image alt'))).toBe(true);
+    expect(errors.some((e) => e.includes('image caption'))).toBe(true);
+  });
 });
 
 describe('portfolio dataset integrity', () => {
@@ -174,20 +202,40 @@ describe('portfolio dataset integrity', () => {
     expect(errors).toEqual([]);
   });
 
-  it('matches the expected sections, counts, and link rules', () => {
+  it('matches the expected sections, counts, images, and link rules', () => {
     expect(projects).toHaveLength(5);
     expect(experience).toHaveLength(4);
     expect(stackGroups).toHaveLength(4);
 
-    const homeotag = projects.find((project) => project.id === 'homeotag');
+    const clinicalSaas = projects.find((project) => project.id === 'clinical-support-saas');
+    const appSmiles = projects.find((project) => project.id === 'app-smiles');
+    const multiclinica = projects.find((project) => project.id === 'multiclinica');
     const masterSheet = projects.find((project) => project.id === 'master-sheet');
     const scanClean = projects.find((project) => project.id === 'scan-clean');
 
-    expect(homeotag?.demoUrl).toBeUndefined();
-    expect(homeotag?.repoUrl).toBeUndefined();
+    expect(clinicalSaas?.title).toBe('SaaS de Apoio Clínico');
+    expect(clinicalSaas?.demoUrl).toBeUndefined();
+    expect(clinicalSaas?.repoUrl).toBeUndefined();
+    expect(clinicalSaas?.images).toHaveLength(2);
+
+    expect(appSmiles?.images).toBeUndefined();
+    expect(multiclinica?.images).toBeUndefined();
+
     expect(masterSheet?.statusBadge).toBe('Em desenvolvimento');
     expect(masterSheet?.repoUrl).toBe('https://github.com/matheus-hi-dias/master-sheet');
+    expect(masterSheet?.domains).toContain('mobile');
+    expect(masterSheet?.stack).toContain('React Native');
+    expect(masterSheet?.images).toHaveLength(2);
+
     expect(scanClean?.repoUrl).toBeUndefined();
     expect(scanClean?.demoUrl).toBeUndefined();
+    expect(scanClean?.images).toHaveLength(2);
+
+    for (const project of projects) {
+      for (const image of project.images ?? []) {
+        const publicFilePath = resolve(process.cwd(), 'public', image.src.slice(1));
+        expect(existsSync(publicFilePath), `Missing image asset: ${publicFilePath}`).toBe(true);
+      }
+    }
   });
 });

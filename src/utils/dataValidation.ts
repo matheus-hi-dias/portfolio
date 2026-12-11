@@ -75,6 +75,18 @@ export function validatePortfolioData(dataset: PortfolioDataset): readonly strin
       errors.push(`Project "${project.id}" diagram must include at least one node`);
     }
 
+    for (const image of project.images ?? []) {
+      if (!image.src.startsWith('/')) {
+        errors.push(`Project "${project.id}" has invalid image src: "${image.src}"`);
+      }
+      if (image.alt.trim().length === 0) {
+        errors.push(`Project "${project.id}" has empty image alt for "${image.src}"`);
+      }
+      if (image.caption.trim().length === 0) {
+        errors.push(`Project "${project.id}" has empty image caption for "${image.src}"`);
+      }
+    }
+
     const nodeIds = new Set(project.diagram.nodes.map((node) => node.id));
     for (const edge of project.diagram.edges) {
       if (!nodeIds.has(edge.from)) {

@@ -11,7 +11,7 @@ export const experience: readonly ExperienceEntry[] = [
     summary:
       'Concepção e entrega end-to-end de sistemas web e mobile sob medida, com foco em arquitetura desacoplada, segurança de dados sensíveis e experiência de usuário.',
     highlights: [
-      'Homeotag: back-end assíncrono em Python 3.12 (FastAPI) com Arquitetura Hexagonal, criptografia PII (LGPD/HIPAA), JWT + RBAC, Google Gemini API e SPA React 19.',
+      'SaaS de Apoio Clínico: back-end assíncrono em Python 3.12 (FastAPI) com Arquitetura Hexagonal, criptografia PII (LGPD/HIPAA), JWT + RBAC, Google Gemini API e SPA React 19.',
       'Aplicativo mobile em React Native com feed dinâmico e mensageria em tempo real (conversas privadas e em grupo).',
       'Interfaces web em React.js e Next.js para dashboards analíticos, ERPs, landing pages e SaaS de hotelaria integrados a APIs Node.js e NestJS.',
     ],
@@ -39,8 +39,8 @@ export const experience: readonly ExperienceEntry[] = [
     summary:
       'Atuação em squad ágil (SCRUM) no desenvolvimento de aplicações web e mobile de alta escala, mantendo padrão rigoroso de qualidade e instrumentação.',
     highlights: [
-      'Evolução de funcionalidades no aplicativo Smiles (React Native), atingindo 95% de cobertura de testes automatizados com Jest.',
-      'Implementação de tagueamento de eventos e métricas comportamentais com Firebase em colaboração contínua com Design no Figma.',
+      'Implementação de fluxos e telas no aplicativo Smiles (React Native) reproduzindo com fidelidade os protótipos do time de Design no Figma, alcançando 95% de cobertura de testes com Jest.',
+      'Implementação do tagueamento de eventos e payloads no Firebase conforme especificações definidas pelo time de produto e dados.',
       'Construção de interfaces e serviços web utilizando React, Next.js e Node.js.',
     ],
   },
