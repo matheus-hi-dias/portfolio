@@ -63,45 +63,19 @@ export function ProjectDiagram({ spec, variant }: ProjectDiagramProps) {
         const x2 = toNode.x - 2;
         const y2 = toNode.y + toNode.height / 2;
         const midX = (x1 + x2) / 2;
-        const midY = (y1 + y2) / 2;
         const pathData = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
         const strokeColor = edge.highlight ? '#E11D48' : '#475569';
         const markerEnd = edge.highlight ? `url(#${arrowHighlightId})` : `url(#${arrowId})`;
-        const pillWidth = edge.label ? Math.max(52, edge.label.length * 6 + 12) : 0;
 
         return (
-          <g key={`${edge.from}-${edge.to}`}>
-            <path
-              d={pathData}
-              fill="none"
-              stroke={strokeColor}
-              strokeWidth={edge.highlight ? 1.8 : 1.3}
-              markerEnd={markerEnd}
-            />
-            {edge.label ? (
-              <g>
-                <rect
-                  x={midX - pillWidth / 2}
-                  y={midY - 11}
-                  width={pillWidth}
-                  height="16"
-                  rx="3"
-                  fill="#0A0C10"
-                  opacity="0.92"
-                />
-                <text
-                  x={midX}
-                  y={midY}
-                  textAnchor="middle"
-                  fill={edge.highlight ? '#FB7185' : '#94A3B8'}
-                  fontSize="9"
-                  fontFamily="var(--font-mono)"
-                >
-                  {edge.label}
-                </text>
-              </g>
-            ) : null}
-          </g>
+          <path
+            key={`${edge.from}-${edge.to}-line`}
+            d={pathData}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={edge.highlight ? 1.8 : 1.3}
+            markerEnd={markerEnd}
+          />
         );
       })}
 
@@ -146,6 +120,50 @@ export function ProjectDiagram({ spec, variant }: ProjectDiagramProps) {
                 {node.sublabel}
               </text>
             ) : null}
+          </g>
+        );
+      })}
+
+      {spec.edges.map((edge) => {
+        if (!edge.label) {
+          return null;
+        }
+        const fromNode = nodeMap.get(edge.from);
+        const toNode = nodeMap.get(edge.to);
+        if (!fromNode || !toNode) {
+          return null;
+        }
+
+        const x1 = fromNode.x + fromNode.width;
+        const y1 = fromNode.y + fromNode.height / 2;
+        const x2 = toNode.x - 2;
+        const y2 = toNode.y + toNode.height / 2;
+        const midX = (x1 + x2) / 2;
+        const midY = (y1 + y2) / 2;
+        const pillWidth = Math.max(46, edge.label.length * 6 + 12);
+
+        return (
+          <g key={`${edge.from}-${edge.to}-label`}>
+            <rect
+              x={midX - pillWidth / 2}
+              y={midY - 10}
+              width={pillWidth}
+              height="16"
+              rx="3"
+              fill="#0A0C10"
+              stroke="#1E2433"
+              strokeWidth="0.75"
+            />
+            <text
+              x={midX}
+              y={midY + 1}
+              textAnchor="middle"
+              fill={edge.highlight ? '#FB7185' : '#94A3B8'}
+              fontSize="9"
+              fontFamily="var(--font-mono)"
+            >
+              {edge.label}
+            </text>
           </g>
         );
       })}
