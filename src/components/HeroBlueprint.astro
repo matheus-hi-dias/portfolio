@@ -1,0 +1,90 @@
+---
+import type { BlueprintMetric } from '../data/types';
+
+interface Props {
+  metrics: readonly BlueprintMetric[];
+}
+
+const { metrics } = Astro.props;
+---
+
+<aside
+  aria-label="Resumo arquitetural e métricas"
+  class="rounded-lg border border-border bg-surface p-5 sm:p-6"
+>
+  <div class="flex items-center justify-between border-b border-border pb-3.5">
+    <span class="font-mono text-xs text-ink-subtle">system-blueprint.svg</span>
+    <span class="font-mono text-xs text-crimson-soft">Full Stack · Web & Mobile</span>
+  </div>
+
+  <div class="my-5 rounded border border-border bg-obsidian p-3.5">
+    <svg
+      viewBox="0 0 420 176"
+      class="h-auto w-full"
+      role="img"
+      aria-label="Esquema de arquitetura entre clientes web e mobile, APIs e camada de segurança e mensageria"
+    >
+      <title>Esquema de arquitetura Full Stack</title>
+      <defs>
+        <marker
+          id="hero-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 0 1 L 8 5 L 0 9 z" fill="#7C8BA1" />
+        </marker>
+        <marker
+          id="hero-arrow-crimson"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M 0 1 L 8 5 L 0 9 z" fill="#E11D48" />
+        </marker>
+      </defs>
+
+      <rect x="10" y="16" width="114" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="67" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Web SPA</text>
+      <text x="67" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">React · Next.js</text>
+
+      <rect x="10" y="100" width="114" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="67" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Mobile App</text>
+      <text x="67" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">React Native</text>
+
+      <rect x="154" y="56" width="116" height="64" rx="6" fill="#171C28" stroke="#E11D48" stroke-width="1.4" />
+      <text x="212" y="84" text-anchor="middle" fill="#F1F5F9" font-size="11" font-weight="500" font-family="var(--font-mono)">APIs & Core</text>
+      <text x="212" y="102" text-anchor="middle" fill="#FB7185" font-size="9.5" font-family="var(--font-mono)">NestJS · FastAPI</text>
+
+      <rect x="298" y="16" width="112" height="58" rx="6" fill="#12161F" stroke="#E11D48" stroke-width="1.2" />
+      <text x="354" y="42" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Segurança</text>
+      <text x="354" y="59" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">PII · JWT · RBAC</text>
+
+      <rect x="298" y="100" width="112" height="58" rx="6" fill="#12161F" stroke="#1E2433" />
+      <text x="354" y="126" text-anchor="middle" fill="#F1F5F9" font-size="11" font-family="var(--font-mono)">Async & IA</text>
+      <text x="354" y="143" text-anchor="middle" fill="#7C8BA1" font-size="9.5" font-family="var(--font-mono)">RabbitMQ · Gemini</text>
+
+      <path d="M 124 45 L 152 78" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
+      <path d="M 124 129 L 152 98" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
+      <path d="M 270 78 L 296 45" stroke="#E11D48" stroke-width="1.5" fill="none" marker-end="url(#hero-arrow-crimson)" />
+      <path d="M 270 98 L 296 129" stroke="#7C8BA1" stroke-width="1.3" fill="none" marker-end="url(#hero-arrow)" />
+    </svg>
+  </div>
+
+  <dl class="grid grid-cols-2 gap-3">
+    {
+      metrics.map((metric) => (
+        <div class="rounded border border-border bg-obsidian/70 px-3.5 py-3">
+          <dt class="font-mono text-sm font-medium text-ink">{metric.value}</dt>
+          <dd class="mt-0.5 text-xs text-ink-muted">{metric.label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</aside>
