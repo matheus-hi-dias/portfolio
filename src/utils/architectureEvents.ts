@@ -10,6 +10,12 @@ export interface PendingArchitectureStore {
   __pendingArchitectureProjectId?: ProjectId;
 }
 
+declare global {
+  interface Window {
+    __pendingArchitectureProjectId?: ProjectId;
+  }
+}
+
 export function queueArchitectureOpen(
   store: PendingArchitectureStore,
   projectId: ProjectId,

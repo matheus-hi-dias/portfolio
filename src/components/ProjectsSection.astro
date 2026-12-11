@@ -1,0 +1,117 @@
+---
+import type { ProjectItem } from '../data/types';
+import { PROJECT_FILTER_OPTIONS } from '../utils/projectFilter';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: readonly ProjectItem[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="projetos" class="border-b border-border py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Projetos & Cases em Destaque
+        </h2>
+        <p class="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted sm:text-base">
+          Sistemas em produção, squads ágeis e projetos autorais. Destaque por domínio ou abra a
+          arquitetura de cada solução.
+        </p>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Destacar projetos por domínio"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {
+          PROJECT_FILTER_OPTIONS.map((option) => {
+            const isDefault = option.value === 'all';
+            return (
+              <button
+                type="button"
+                data-filter-button={option.value}
+                aria-pressed={isDefault ? 'true' : 'false'}
+                class:list={[
+                  'cursor-pointer rounded border px-3 py-1.5 font-mono text-xs transition-colors',
+                  isDefault
+                    ? 'border-crimson bg-crimson text-white'
+                    : 'border-border bg-surface text-ink-muted hover:border-crimson-soft hover:text-ink',
+                ]}
+              >
+                {option.label}
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div
+      data-bento-grid
+      data-active-domain="all"
+      class="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12"
+    >
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { projects } from '../data/projects';
+  import {
+    OPEN_ARCHITECTURE_EVENT,
+    findProjectById,
+    queueArchitectureOpen,
+    type OpenArchitectureEventDetail,
+  } from '../utils/architectureEvents';
+  import { parseProjectFilter } from '../utils/projectFilter';
+
+  const grid = document.querySelector<HTMLElement>('[data-bento-grid]');
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-button]');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = parseProjectFilter(button.dataset.filterButton);
+      if (grid) {
+        grid.dataset.activeDomain = selected;
+      }
+
+      filterButtons.forEach((otherButton) => {
+        const isActive = otherButton.dataset.filterButton === selected;
+        otherButton.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        otherButton.classList.toggle('border-crimson', isActive);
+        otherButton.classList.toggle('bg-crimson', isActive);
+        otherButton.classList.toggle('text-white', isActive);
+        otherButton.classList.toggle('border-border', !isActive);
+        otherButton.classList.toggle('bg-surface', !isActive);
+        otherButton.classList.toggle('text-ink-muted', !isActive);
+      });
+    });
+  });
+
+  const architectureButtons = document.querySelectorAll<HTMLButtonElement>('[data-open-architecture]');
+  architectureButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const rawId = button.dataset.openArchitecture;
+      if (!rawId) {
+        return;
+      }
+
+      const matched = findProjectById(projects, rawId);
+      if (!matched) {
+        return;
+      }
+
+      queueArchitectureOpen(window, matched.id);
+      const event = new CustomEvent<OpenArchitectureEventDetail>(OPEN_ARCHITECTURE_EVENT, {
+        detail: { projectId: matched.id },
+      });
+      window.dispatchEvent(event);
+    });
+  });
+</script>
